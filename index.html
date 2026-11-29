@@ -70,13 +70,13 @@
         .nav-logo-pill {
             width: 48px;
             height: 48px;
-            background: transparent;
-            border-radius: 0;
-            padding: 0;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 8px;
+            padding: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            overflow: visible;
+            overflow: hidden;
             transition: transform 0.2s;
         }
 
@@ -668,6 +668,30 @@
         }
 
         @media (max-width: 768px) {
+            nav {
+                padding: 0.75rem 4%;
+            }
+            .nav-brand-group {
+                gap: 0.65rem;
+                width: 100%;
+                justify-content: space-between;
+            }
+            .logo {
+                font-size: 1.25rem;
+            }
+            .nav-logos {
+                gap: 0.4rem;
+                padding-left: 0.65rem;
+            }
+            .nav-logo-pill {
+                width: 30px;
+                height: 30px;
+                padding: 2px;
+                border-radius: 6px;
+            }
+            .hero {
+                padding-top: 5.5rem;
+            }
             .hero-content h1 { font-size: 2.2rem; }
             .about-grid { grid-template-columns: 1fr; }
             .sop-card { padding: 1.75rem 1.5rem; }
@@ -768,7 +792,7 @@
         <div class="skills-container">
             <button type="button" class="skill-tag" data-skill-target="web-dev">HTML / CSS</button>
             <button type="button" class="skill-tag" data-skill-target="cert-2">Python & C</button>
-            <button type="button" class="skill-tag" data-skill-target="game">Game Development</button>
+            <button type="button" class="skill-tag" data-skill-target="game">Game Design</button>
             <button type="button" class="skill-tag" data-skill-target="muscle">ESP32 / Arduino IoT</button>
             <button type="button" class="skill-tag" data-skill-target="multimedia">Video Production</button>
             <button type="button" class="skill-tag" data-skill-target="web-dev">Website Design</button>
