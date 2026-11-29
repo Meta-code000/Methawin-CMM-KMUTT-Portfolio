@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Methawin Budpreecha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --primary: #0282b9;
+            --secondary: #f89b81;
+            --nav-active: #f97316;
+            --text-main: #fcf9f8;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Prompt', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(10px);
+            padding: 1.05rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* กลุ่มซ้ายบน: ชื่อ My Portfolio + แถวโลโก้ทั้ง 4 อัน */
+        .nav-brand-group {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--secondary);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .nav-logos {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            padding-left: 1rem;
+            border-left: 1px solid rgba(255,255,255,0.18);
+        }
+
+        .nav-logo-pill {
+            width: 48px;
+            height: 48px;
+            background: transparent;
+            border-radius: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: visible;
+            transition: transform 0.2s;
+        }
+
+        .nav-logo-pill:hover {
+            transform: scale(1.1);
+        }
+
+        .nav-logo-pill img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links a {
+            position: relative;
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            padding-bottom: 0.3rem;
+            font-size: 1rem;
+            transition: color 0.25s;
+            white-space: nowrap;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 2.5px;
+            background-color: var(--nav-active);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--nav-active);
+        }
+
+        .nav-links a.active {
+            color: var(--nav-active);
+            font-weight: 600;
+        }
+
+        .nav-links a.active::after {
+            transform: scaleX(1);
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6.5rem 5% 3rem;
+            background: radial-gradient(circle at top right, rgba(2, 130, 185, 0.2), transparent 40%),
+                        radial-gradient(circle at bottom left, rgba(248, 155, 129, 0.15), transparent 40%);
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(to right, #38bdf8, var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: #fff;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(2, 130, 185, 0.3);
+        }
+
+        section,
+        footer[id] {
+            padding: 5rem 8%;
+            scroll-margin-top: 85px;
+        }
+
+        [data-detail-key] {
+            scroll-margin-top: 105px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--primary);
+            margin: 0.5rem auto 0;
+            border-radius: 2px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .profile-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #334155;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            overflow: hidden;
+        }
+
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* --- ส่วน Statement of Purpose (SOP) --- */
+        .sop-card {
+            background: var(--bg-card);
+            padding: 2.75rem 3rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+            border-left: 5px solid var(--secondary);
+            max-width: 960px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .sop-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .sop-header h3 {
+            color: var(--secondary);
+            font-size: 1.35rem;
+        }
+
+        .sop-tag {
+            background: rgba(2, 130, 185, 0.2);
+            color: #38bdf8;
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .sop-body p {
+            color: var(--text-main);
+            font-size: 1.02rem;
+            line-height: 1.9;
+            margin-bottom: 1.25rem;
+            text-indent: 2rem;
+        }
+
+        .sop-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sop-quote {
+            margin-top: 1.75rem;
+            padding: 1rem 1.5rem;
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            border-left: 3px solid #38bdf8;
+        }
+
+        /* --- ส่วนทักษะ (กดได้ + มีสีขึ้นขณะอยู่/กด และกลับเดิมเมื่อออก) --- */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        .skill-tag {
+            appearance: none;
+            -webkit-appearance: none;
+            background: var(--bg-card);
+            border: 1px solid rgba(248, 155, 129, 0.35);
+            padding: 0.65rem 1.55rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--secondary);
+            cursor: pointer;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                        background 0.28s ease,
+                        color 0.28s ease,
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
+        }
+
+        .skill-tag:hover {
+            transform: translateY(-2px);
+            border-color: var(--nav-active);
+            color: #fff;
+            background: rgba(249, 115, 22, 0.16);
+        }
+
+        .skill-tag.is-active {
+            background: linear-gradient(135deg, #f97316, #fb7185);
+            color: #ffffff;
+            border-color: transparent;
+            transform: translateY(-3px) scale(1.04);
+            box-shadow: 0 10px 24px rgba(249, 115, 22, 0.38);
+            font-weight: 600;
+        }
+
+        .target-highlight {
+            border-color: var(--nav-active) !important;
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.35), 0 14px 30px rgba(249, 115, 22, 0.22) !important;
+            transform: translateY(-6px);
+        }
+
+        /* --- ส่วนกิจกรรม (Activities) --- */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.75rem;
+        }
+
+        .activity-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .activity-img {
+            height: 185px;
+            background: #3b4c66;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            overflow: hidden;
+            padding: 0 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .activity-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .activity-info {
+            padding: 1.4rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .activity-meta {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.78rem;
+            color: #38bdf8;
+            background: rgba(2, 130, 185, 0.2);
+            padding: 0.2rem 0.7rem;
+            border-radius: 6px;
+            margin-bottom: 0.65rem;
+            font-weight: 600;
+        }
+
+        .activity-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 1.12rem;
+            line-height: 1.4;
+        }
+
+        .activity-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .project-card,
+        .cert-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover,
+        .cert-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary);
+        }
+
+        .project-img {
+            height: 200px;
+            background: #4a5d7a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            overflow: hidden;
+            padding: 0 1rem;
+            text-align: center;
+        }
+
+        .cert-img {
+            height: 170px;
+            background: #334155;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            overflow: hidden;
+            padding: 0 1rem;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        .project-img img,
+        .cert-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info,
+        .cert-info {
+            padding: 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 1.15rem;
+        }
+
+        .cert-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--secondary);
+            font-size: 1.05rem;
+            line-height: 1.4;
+        }
+
+        .project-info p,
+        .cert-info p {
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+        }
+
+        .cert-org {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.78rem;
+            color: var(--secondary);
+            background: rgba(248, 155, 129, 0.12);
+            padding: 0.2rem 0.65rem;
+            border-radius: 6px;
+            margin-bottom: 0.6rem;
+        }
+
+        .view-more {
+            display: inline-block;
+            font-size: 0.85rem;
+            color: #38bdf8;
+            font-weight: 600;
+            margin-top: auto;
+        }
+
+        /* หน้าต่าง Modal รายละเอียดขนาดใหญ่ */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(2, 6, 23, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2.5rem 3rem;
+            position: relative;
+            animation: popIn 0.25s ease-out;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-box::-webkit-scrollbar {
+            width: 8px;
+        }
+        .modal-box::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+        }
+        .modal-box::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--secondary);
+            color: #0f172a;
+        }
+
+        .modal-banner {
+            width: 100%;
+            max-height: 420px;
+            object-fit: contain;
+            background: #0f172a;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+
+        .modal-badge {
+            display: inline-block;
+            background: rgba(2, 130, 185, 0.25);
+            color: #38bdf8;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+
+        .modal-box h3 {
+            font-size: 1.85rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .modal-box p {
+            color: var(--text-main);
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .modal-section-head {
+            color: #38bdf8;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 0.4rem;
+        }
+
+        .modal-highlights {
+            list-style: disc;
+            padding-left: 1.5rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-highlights li {
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #090d16;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 980px) {
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .about-grid { grid-template-columns: 1fr; }
+            .sop-card { padding: 1.75rem 1.5rem; }
+            .modal-box { padding: 1.5rem; }
+            .modal-box h3 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <!-- แถบซ้ายบน: My Portfolio + โลโก้ 4 สถาบัน/คณะ -->
+        <div class="nav-brand-group">
+            <a href="#" class="logo">My Portfolio</a>
+            <div class="nav-logos">
+                <div class="nav-logo-pill" title="Sarasas Witaed Suksa School">
+                    <img src="ดาวน์โหลด-removebg-preview.png" alt="Sarasas Witaed Suksa">
+                </div>
+                <div class="nav-logo-pill" title="KMUTT">
+                    <img src="KMUTT_CI_Semi_Logo-normal-full-1061x1200.png" alt="KMUTT">
+                </div>
+                <div class="nav-logo-pill" title="FIET KMUTT">
+                    <img src="FIET_Logo_2.png" alt="FIET KMUTT">
+                </div>
+                <div class="nav-logo-pill" title="CMM KMUTT">
+                    <img src="images__1_-removebg-preview.png" alt="CMM KMUTT">
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="#about">เกี่ยวกับฉัน</a>
+            <a href="#sop">SOP</a>
+            <a href="#skills">ทักษะ</a>
+            <a href="#activities">กิจกรรม</a>
+            <a href="#projects">ผลงาน</a>
+            <a href="#certificates">เกียรติบัตร</a>
+            <a href="#contact">ติดต่อ</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>สวัสดีครับ, ผม <span>เมธวิน บุศย์ปรีชา</span></h1>
+            <p>Portfolio สำหรับยื่นเข้าคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์ประยุกต์-มัลติมีเดีย มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี รอบ Fast Track</p>
+            <a href="#projects" class="btn">ดูผลงานของผม</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">เกี่ยวกับฉัน</h2>
+        <div class="about-grid">
+            <div class="profile-img">
+                <span>[ใส่รูปโปรไฟล์ของคุณที่นี่]</span>
+            </div>
+            <div>
+                <h3>ประวัติส่วนตัว & ความสนใจ</h3>
+                <p style="margin-top: 1rem; color: var(--text-muted);">
+                    ปัจจุบันกำลังศึกษาอยู่ระดับชั้นมัธยมศึกษาปีที่ 6 สายการเรียนศิลป์-คอมพิวเตอร์ โรงเรียนสารสาสน์วิเทศศึกษา
+                    มีความสนใจด้านการเขียนโปรแกรม การพัฒนาอุปกรณ์ IoT การออกแบบสื่อมัลติมีเดีย และการสร้างเกม
+                    มุ่งมั่นที่จะนำทักษะทั้งด้านฮาร์ดแวร์และซอฟต์แวร์มาประยุกต์ใช้เพื่อแก้ปัญหาในชีวิตจริง
+                </p>
+                <ul style="margin-top: 1.5rem; list-style: none; color: var(--text-main);">
+                    <li><strong>ชื่อเล่น:</strong> มาโปรด (Maprod)</li>
+                    <li><strong>ความสนใจหลัก:</strong> Applied Computer Science, Multimedia, IoT & Embedded Systems</li>
+                    <li><strong>กิจกรรมเด่น:</strong> การแข่งขันทักษะด้าน IT และนวัตกรรม</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="sop">
+        <h2 class="section-title">Statement of Purpose (SOP)</h2>
+        <div class="sop-card">
+            <div class="sop-header">
+                <h3>เหตุผลและเป้าหมายในการศึกษาต่อ</h3>
+                <span class="sop-tag">TCAS70 • Portfolio</span>
+            </div>
+            <div class="sop-body">
+                <p>
+                    ความสนใจด้านเทคโนโลยีของผมเริ่มต้นจากการตั้งคำถามว่า ซอฟต์แวร์และอุปกรณ์รอบตัวทำงานร่วมกันอย่างไรจึงสามารถตอบสนองต่อผู้ใช้งานได้แบบเรียลไทม์ ระหว่างการศึกษาในระดับมัธยมศึกษาตอนปลาย สายศิลป์-คอมพิวเตอร์ ผมจึงเริ่มลงมือเรียนรู้ทั้งการเขียนโปรแกรมพื้นฐานด้วยภาษา Python และ C ควบคู่กับการทดลองพัฒนาอุปกรณ์ IoT ด้วยบอร์ด ESP32 จนเกิดเป็นโครงงาน Smart Muscle Hustle ที่คว้ารางวัลรองชนะเลิศอันดับ 2 ซึ่งทำให้ผมเห็นภาพชัดเจนว่าการผสานฮาร์ดแวร์ ซอฟต์แวร์ และการออกแบบประสบการณ์ผู้ใช้เข้าด้วยกัน สามารถสร้างนวัตกรรมที่ใช้ประโยชน์ได้จริง
+                </p>
+                <p>
+                    นอกจากด้านการพัฒนาโค้ดและระบบฝังตัว ผมยังให้ความสำคัญกับการสื่อสารและสื่อมัลติมีเดีย ทั้งการออกแบบ UX/UI ด้วย Figma การพัฒนาเกม 2D และ 3D รวมถึงการผลิตสื่อวิดีโอ เพราะเชื่อว่าเทคโนโลยีที่ดีต้องเข้าใจง่ายและเข้าถึงผู้คนได้จริง การเข้าร่วมเวิร์กช็อปและการแข่งขันด้านคอมพิวเตอร์และวิศวกรรมอย่างต่อเนื่องตลอดช่วง ม.ปลาย ยิ่งช่วยยืนยันความตั้งใจว่าผมต้องการต่อยอดความรู้ในระดับอุดมศึกษาอย่างจริงจัง
+                </p>
+                <p>
+                    ผมมุ่งหวังที่จะนำพื้นฐานด้านการเขียนโปรแกรม การพัฒนา IoT และทักษะการออกแบบสื่อมัลติมีเดียที่มีอยู่ มาต่อยอดในรั้วมหาวิทยาลัย เพื่อพัฒนาซอฟต์แวร์และนวัตกรรมที่สร้างคุณค่าให้กับสังคมและอุตสาหกรรมดิจิทัลในอนาคตครับ
+                </p>
+            </div>
+            <div class="sop-quote">
+                <strong>เป้าหมายหลัก:</strong> ผสานความรู้ด้านวิทยาการคอมพิวเตอร์ เทคโนโลยีสารสนเทศ และสื่อมัลติมีเดีย เพื่อสร้างสรรค์ผลงานที่ใช้งานได้จริงและตอบโจทย์ผู้ใช้งาน
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2 class="section-title">ทักษะและความสามารถ</h2>
+        <div class="skills-container">
+            <button type="button" class="skill-tag" data-skill-target="web-dev">HTML / CSS</button>
+            <button type="button" class="skill-tag" data-skill-target="cert-2">Python & C</button>
+            <button type="button" class="skill-tag" data-skill-target="game">Game Development</button>
+            <button type="button" class="skill-tag" data-skill-target="muscle">ESP32 / Arduino IoT</button>
+            <button type="button" class="skill-tag" data-skill-target="multimedia">Video Production</button>
+            <button type="button" class="skill-tag" data-skill-target="web-dev">Website Design</button>
+            <button type="button" class="skill-tag" data-skill-modal="lang-en">ภาษาอังกฤษระดับ B1</button>
+            <button type="button" class="skill-tag" data-skill-modal="lang-zh">ภาษาจีนระดับ HSK1</button>
+        </div>
+    </section>
+
+    <section id="activities">
+        <h2 class="section-title">กิจกรรมและประสบการณ์</h2>
+        <div class="activities-grid">
+            <!-- 1 -->
+            <div class="activity-card" data-detail-key="act-sws-academic-2026">
+                <div class="activity-img">
+                    <img src="S__24190979.jpg" alt="SWS Academic Day">
+                </div>
+                <div class="activity-info">
+                    <span class="activity-meta">SWS Academic Day 2026</span>
+                    <h3>ซุ้มจำลองการขับรถ Forza Horizon & ความรู้ด้านการจราจร</h3>
+                    <p>จัดซุ้มจำลองการขับรถบนถนนผ่านเกม Forza Horizon พร้อมทำหน้าที่ออกแบบแบนเนอร์โปรโมทและให้ความรู้ด้านการจราจร</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="activity-card" data-detail-key="act-anti-drug-day">
+                <div class="activity-img">
+                    <img src="S__24190983.jpg" alt="งานวันต่อต้านยาเสพติด">
+                </div>
+                <div class="activity-info">
+                    <span class="activity-meta">งานวันต่อต้านยาเสพติด</span>
+                    <h3>ฝ่ายพร้อพ ออกแบบป้าย และภาพรวมขบวนพาเหรด</h3>
+                    <p>ดูแลพร้อพประกอบขบวน ออกแบบป้ายรณรงค์ และวางภาพรวมการจัดขบวนพาเหรดในงานวันต่อต้านยาเสพติด</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="activity-card" data-detail-key="act-3">
+                <div class="activity-img">[รูปภาพกิจกรรมที่ 3]</div>
+                <div class="activity-info">
+                    <span class="activity-meta">กิจกรรมที่ 3</span>
+                    <h3>ชื่อกิจกรรมที่ 3</h3>
+                    <p>รายละเอียดย่อของกิจกรรมที่ 3 (รอเติมข้อมูลเพิ่มเติม)</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-title">ผลงานโดดเด่น</h2>
+        <div class="projects-grid">
+            <div class="project-card" data-detail-key="muscle">
+                <div class="project-img">
+                    <img src="S__20529185.jpg" alt="Smart Muscle Hustle">
+                </div>
+                <div class="project-info">
+                    <h3>Smart Muscle Hustle (IoT)</h3>
+                    <p>อุปกรณ์ตรวจวัดการทำงานของกล้ามเนื้อด้วยเซนเซอร์ EMG ร่วมกับบอร์ด ESP32 แสดงผลผ่านหน้าจอ OLED และแจ้งเตือน</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <div class="project-card" data-detail-key="game">
+                <div class="project-img">[รูปผลงานเกมใน Roblox / Python]</div>
+                <div class="project-info">
+                    <h3>Game Development</h3>
+                    <p>การออกแบบและเขียนสคริปต์พัฒนาเกม 2D ด้วย Python และเกม 3D ด้วยภาษา Lua บนแพลตฟอร์ม Roblox Studio</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <div class="project-card" data-detail-key="multimedia">
+                <div class="project-img">[รูปผลงานวิดีโอ]</div>
+                <div class="project-info">
+                    <h3>Multimedia</h3>
+                    <p>ผลงานการผลิตหนังสั้น การออกแบบสื่อมัลติมีเดีย</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <div class="project-card" data-detail-key="web-dev">
+                <div class="project-img">[รูปผลงานออกแบบและพัฒนาเว็บไซต์]</div>
+                <div class="project-info">
+                    <h3>Web Development and Design</h3>
+                    <p>การออกแบบโครงสร้างหน้าเว็บ UX/UI และพัฒนาเว็บไซต์เชิงโต้ตอบด้วย HTML / CSS และการวางเลย์เอาต์</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates">
+        <h2 class="section-title">เกียรติบัตรและการอบรม (16 รายการ)</h2>
+        <div class="certs-grid">
+            <!-- ลำดับที่ 1 -->
+            <div class="cert-card" data-detail-key="cert-1">
+                <div class="cert-img">
+                    <img src="S__24166406.jpg" alt="CSKU Open House 2026 Project Contest รองชนะเลิศอันดับ 2">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">รางวัลรองชนะเลิศอันดับ 2 • CSKU Open House 2026</span>
+                    <h3>1. การแข่งขันโปรเจกต์ IoT: Smart Muscle Hustle</h3>
+                    <p>ได้รับรางวัลรองชนะเลิศอันดับ 2 จากการแข่งขันโครงงานนวัตกรรม IoT Smart Muscle Hustle</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 2 -->
+            <div class="cert-card" data-detail-key="cert-2">
+                <div class="cert-img">
+                    <img src="S__24182799.jpg" alt="Python Arcade: Create, Code, Play">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">หลักสูตรการเขียนโปรแกรม</span>
+                    <h3>2. Python Arcade: Create, Code, Play</h3>
+                    <p>เข้าร่วมหลักสูตรพัฒนาเกมและลอจิกการเขียนโปรแกรมด้วยภาษา Python</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 3 -->
+            <div class="cert-card" data-detail-key="cert-9">
+                <div class="cert-img">
+                    <img src="S__24182795.jpg" alt="FIET Series Workshop: สัมผัสและออกแบบ UX/UI ด้วย Figma">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">FIET CMM • Pre-U KMUTT (1 ดาว)</span>
+                    <h3>3. FIET Series Workshop: สัมผัสและออกแบบ UX/UI ด้วย Figma</h3>
+                    <p>เข้าร่วมเวิร์กช็อปออกแบบ UX/UI ด้วย Figma และได้รับดาวประทับ Pre-U KMUTT 1 ดวง</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 4 -->
+            <div class="cert-card" data-detail-key="cert-16">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 4]</div>
+                <div class="cert-info">
+                    <span class="cert-org">FIET KMUTT • Pre-U KMUTT (1 ดาว)</span>
+                    <h3>4. Open House FIET KMUTT & Workshop</h3>
+                    <p>เข้าร่วมงาน Open House และ Workshop คณะ FIET รับดาวประทับ Pre-U KMUTT 1 ดวง</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 5 -->
+            <div class="cert-card" data-detail-key="cert-10">
+                <div class="cert-img">
+                    <img src="S__24190984.jpg" alt="FIET Series Workshop: On Air On Error">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">FIET ECT • Pre-U KMUTT (1 ดาว)</span>
+                    <h3>5. FIET Series Workshop: On Air On Error</h3>
+                    <p>สัมผัสเบื้องหลังงาน Production และได้รับดาวประทับ Pre-U KMUTT 1 ดวง</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 6 -->
+            <div class="cert-card" data-detail-key="cert-15">
+                <div class="cert-img">
+                    <img src="S__24166405.jpg" alt="Workshop UX/UI 101 Vibe with AI">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">คณะเทคโนโลยีสารสนเทศ • KMUTT</span>
+                    <h3>6. Workshop UX/UI 101 Vibe with AI</h3>
+                    <p>ถอดรหัส UX/UI ปรับ Vibe ให้โดนใจ สปีดงานไวด้วย AI จัดโดยคณะ IT KMUTT</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 7 -->
+            <div class="cert-card" data-detail-key="cert-3">
+                <div class="cert-img">
+                    <img src="S__24182796.jpg" alt="เวิร์กช็อปการเขียนโค้ดพื้นฐาน">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">KMITL K-Engineering</span>
+                    <h3>7. เวิร์กช็อปการเขียนโค้ดพื้นฐาน</h3>
+                    <p>เข้าร่วมเวิร์กช็อป K-Engineering ด้านพื้นฐานการเขียนโปรแกรมของ สจล.</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 8 -->
+            <div class="cert-card" data-detail-key="cert-4">
+                <div class="cert-img">
+                    <img src="S__24182798.jpg" alt="ปัญญาประดิษฐ์พื้นฐานและความมั่นคงปลอดภัยทางไซเบอร์">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">KMITL K-Engineering</span>
+                    <h3>8. ปัญญาประดิษฐ์พื้นฐานและความมั่นคงปลอดภัยทางไซเบอร์</h3>
+                    <p>เข้าร่วมเวิร์กช็อป K-Engineering ด้าน AI พื้นฐานและ Cybersecurity</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 9 -->
+            <div class="cert-card" data-detail-key="cert-13">
+                <div class="cert-img">
+                    <img src="S__24166404.jpg" alt="การแข่งขัน CodeVenture: High School Coding Challenge">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">คณะเทคโนโลยีสารสนเทศ • KMUTT</span>
+                    <h3>9. การแข่งขัน CodeVenture: High School Coding Challenge</h3>
+                    <p>เข้าร่วมการแข่งขันเขียนโปรแกรมระดับมัธยมศึกษาตอนปลาย จัดโดยคณะ IT KMUTT</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 10 -->
+            <div class="cert-card" data-detail-key="cert-14">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 10]</div>
+                <div class="cert-info">
+                    <span class="cert-org">คณะเทคโนโลยีสารสนเทศ • KMUTT</span>
+                    <h3>10. การสอบประเมินทักษะ Digital Competency</h3>
+                    <p>เข้าร่วมการสอบประเมินสมรรถนะและทักษะด้านคอมพิวเตอร์ จัดโดยคณะ IT KMUTT</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 11 -->
+            <div class="cert-card" data-detail-key="cert-7">
+                <div class="cert-img">
+                    <img src="S__24182792.jpg" alt="Video Production & Design">
+                </div>
+                <div class="cert-info">
+                    <span class="cert-org">หลักสูตรออนไลน์ (6 ชม.)</span>
+                    <h3>11. Video Production & Design</h3>
+                    <p>ผ่านหลักสูตรออนไลน์ด้านการผลิตและการออกแบบสื่อวิดีโอ (6 Hours Learning)</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 12 -->
+            <div class="cert-card" data-detail-key="cert-5">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 12]</div>
+                <div class="cert-info">
+                    <span class="cert-org">KMUTT • Thai MOOC (5 ชม.)</span>
+                    <h3>12. Fundamentals of the C Programming Language</h3>
+                    <p>ผ่านหลักสูตรออนไลน์เรียนรู้พื้นฐานการเขียนโปรแกรมภาษา C (5 Hours Learning)</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 13 -->
+            <div class="cert-card" data-detail-key="cert-6">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 13]</div>
+                <div class="cert-info">
+                    <span class="cert-org">KMUTT (15 ชม.)</span>
+                    <h3>13. Python for Beginners</h3>
+                    <p>ผ่านหลักสูตรออนไลน์การเขียนโปรแกรม Python สำหรับผู้เริ่มต้น (15 Hours Learning)</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 14 -->
+            <div class="cert-card" data-detail-key="cert-8">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 14]</div>
+                <div class="cert-info">
+                    <span class="cert-org">สถาบันแสงทองโทรทัศน์</span>
+                    <h3>14. อบรมซ่อม-ประกอบ Computer และอุปกรณ์ Hardware</h3>
+                    <p>ผ่านการอบรมเชิงปฏิบัติการซ่อมและประกอบคอมพิวเตอร์รวมถึงอุปกรณ์ฮาร์ดแวร์</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 15 -->
+            <div class="cert-card" data-detail-key="cert-11">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 15]</div>
+                <div class="cert-info">
+                    <span class="cert-org">วิศวกรรมคอมพิวเตอร์ • KMUTT</span>
+                    <h3>15. Workshop คณะวิศวกรรมคอมพิวเตอร์ มจธ.</h3>
+                    <p>เข้าร่วมกิจกรรมเวิร์กช็อปเชิงปฏิบัติการของภาควิชาวิศวกรรมคอมพิวเตอร์ KMUTT</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+
+            <!-- ลำดับที่ 16 -->
+            <div class="cert-card" data-detail-key="cert-12">
+                <div class="cert-img">[รูปเกียรติบัตรที่ 16]</div>
+                <div class="cert-info">
+                    <span class="cert-org">วิศวกรรมอิเล็กทรอนิกส์ฯ • KMUTT</span>
+                    <h3>16. Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม</h3>
+                    <p>เข้าร่วมกิจกรรมเวิร์กช็อปของคณะวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม KMUTT</p>
+                    <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- หน้าต่าง Modal รายละเอียดขนาดใหญ่ -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-box">
+            <button type="button" class="modal-close" id="modalCloseBtn" aria-label="ปิดหน้าต่าง">&times;</button>
+            <span class="modal-badge" id="modalBadge"></span>
+            <h3 id="modalTitle"></h3>
+
+            <img id="modalBanner" class="modal-banner" src="" alt="ภาพประกอบ">
+
+            <div class="modal-section-head" id="modalDescHead">ภาพรวมและรายละเอียด</div>
+            <p id="modalDesc"></p>
+
+            <div class="modal-section-head" id="modalHighlightsHead">จุดเด่น / สิ่งที่ได้เรียนรู้</div>
+            <ul class="modal-highlights" id="modalHighlights"></ul>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>ติดต่อ: methawin.contact@email.com | โทร: 08X-XXX-XXXX</p>
+        <p style="margin-top: 0.5rem;">© 2026 Methawin Budpreecha. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const detailsData = {
+            'lang-en': {
+                badge: 'ทักษะภาษา • CEFR B1',
+                title: 'ภาษาอังกฤษระดับ B1 (Intermediate)',
+                image: '',
+                descHead: 'ภาพรวมทักษะภาษาอังกฤษ',
+                desc: 'สามารถอ่านทำความเข้าใจเอกสารทางเทคนิค บทความ คู่มือฮาร์ดแวร์/ซอฟต์แวร์ และสื่อสารภาษาอังกฤษระดับกลาง (B1) ในบริบทด้านเทคโนโลยีสารสนเทศและการศึกษาต่อได้',
+                highlightsHead: 'การนำไปประยุกต์ใช้ในสายงานและเรียนต่อ',
+                highlights: [
+                    'อ่านเอกสารอ้างอิง โค้ด เอกสาร SDK และคอร์สเรียนออนไลน์ภาษาอังกฤษได้คล่องขึ้น',
+                    'ใช้สื่อสารและนำเสนอข้อมูลพื้นฐานด้านคอมพิวเตอร์และมัลติมีเดีย'
+                ]
+            },
+            'lang-zh': {
+                badge: 'ทักษะภาษา • HSK1',
+                title: 'ภาษาจีนระดับ HSK1',
+                image: '',
+                descHead: 'ภาพรวมทักษะภาษาจีน',
+                desc: 'มีพื้นฐานภาษาจีนระดับ HSK1 สามารถเข้าใจคำศัพท์และประโยคสื่อสารพื้นฐานในชีวิตประจำวัน รวมถึงการอ่านพินอินและตัวอักษรจีนเบื้องต้น',
+                highlightsHead: 'การนำไปประยุกต์ใช้ในสายงานและเรียนต่อ',
+                highlights: [
+                    'สื่อสารทักทายและโต้ตอบประโยคพื้นฐานด้วยภาษาจีน',
+                    'ต่อยอดการเรียนรู้ภาษาที่สามเพื่อเปิดมุมมองด้านเทคโนโลยีและสื่อดิจิทัล'
+                ]
+            },
+            'act-sws-academic-2026': {
+                badge: 'กิจกรรม • SWS Academic Day 2026',
+                title: 'ซุ้มจำลองการขับรถบนถนน (Forza Horizon) & ให้ความรู้ด้านการจราจร',
+                image: 'S__24190979.jpg',
+                descHead: 'ภาพรวมและบทบาทในกิจกรรม',
+                desc: 'ร่วมจัดซุ้มจำลองการขับรถบนถนนในงาน SWS Academic Day 2026 โดยใช้เกมจำลองอย่าง Forza Horizon เป็นสื่อกลางให้ผู้เข้าร่วมกิจกรรมได้ทดลองขับ พร้อมรับหน้าที่ออกแบบแบนเนอร์โปรโมทซุ้มและเป็นวิทยากรให้ความรู้เกี่ยวกับกฎและมารยาทการจราจร',
+                highlightsHead: 'หน้าที่และสิ่งที่ได้เรียนรู้',
+                highlights: [
+                    'ออกแบบแบนเนอร์โปรโมทซุ้มกิจกรรมให้ดึงดูดและสื่อสารคอนเซปต์การเรียนรู้ได้ชัดเจน',
+                    'ทำหน้าที่เป็นวิทยากรอธิบายความรู้ด้านการจราจรและพฤติกรรมการขับขี่อย่างปลอดภัยแก่ผู้เข้ามาเล่นซุ้ม',
+                    'เชื่อมโยงสื่อเกมจำลองเข้ากับการเรียนรู้ในชีวิตจริงและการสื่อสารต่อผู้ชมหน้างาน'
+                ]
+            },
+            'act-anti-drug-day': {
+                badge: 'กิจกรรม • งานวันต่อต้านยาเสพติด',
+                title: 'ฝ่ายพร้อพ ออกแบบป้าย และภาพรวมขบวนพาเหรด',
+                image: 'S__24190983.jpg',
+                descHead: 'ภาพรวมและบทบาทในกิจกรรม',
+                desc: 'รับผิดชอบงานด้านฝ่ายพร้อพ การออกแบบป้ายรณรงค์ และร่วมวางภาพรวมของขบวนพาเหรดในงานวันต่อต้านยาเสพติด เพื่อให้การจัดขบวนและองค์ประกอบภาพสื่อสารแนวคิดรณรงค์ได้อย่างชัดเจนและเป็นระเบียบ',
+                highlightsHead: 'หน้าที่และสิ่งที่ได้เรียนรู้',
+                highlights: [
+                    'ออกแบบป้ายและองค์ประกอบกราฟิกให้สอดคล้องกับธีมรณรงค์ต่อต้านยาเสพติดและมองเห็นได้ชัดเจนในขบวน',
+                    'จัดเตรียมและดูแลพร้อพประกอบขบวนพาเหรดให้พร้อมใช้งานจริง',
+                    'วางภาพรวมการจัดขบวนและประสานงานร่วมกับทีมเพื่อให้ภาพรวมขบวนออกมาสมบูรณ์'
+                ]
+            },
+            'act-3': {
+                badge: 'กิจกรรม • รายการที่ 3',
+                title: 'รายละเอียดกิจกรรมที่ 3',
+                image: '',
+                descHead: 'ภาพรวมและบทบาทในกิจกรรม',
+                desc: 'รายละเอียดของกิจกรรมที่ 3 สำหรับอัปเดตเพิ่มเติมตามต้องการ',
+                highlightsHead: 'หน้าที่และสิ่งที่ได้เรียนรู้',
+                highlights: [
+                    'รอระบุรายละเอียดหน้าที่และสิ่งที่ได้เรียนรู้จากกิจกรรมที่ 3'
+                ]
+            },
+            muscle: {
+                badge: 'IoT & Embedded Systems',
+                title: 'Smart Muscle Hustle',
+                image: 'S__20529185.jpg',
+                descHead: 'ภาพรวมและแนวคิดโครงงาน',
+                desc: 'ต้นแบบอุปกรณ์สวมใส่สำหรับตรวจวัดสัญญาณไฟฟ้ากล้ามเนื้อแบบเรียลไทม์ (EMG Real-Time Monitoring System) พัฒนาขึ้นเพื่อช่วยติดตามระดับการออกแรง ประเมินความล้าของกล้ามเนื้อ และป้องกันการบาดเจ็บจากการออกกำลังกายหรือกายภาพบำบัด',
+                highlightsHead: 'รายละเอียดทางเทคนิค / จุดเด่นของผลงาน',
+                highlights: [
+                    'หน่วยประมวลผลหลัก: บอร์ดไมโครคอนโทรลเลอร์ ESP32 (38-pin CP2102) เชื่อมต่อ Wi-Fi สำหรับส่งข้อมูล',
+                    'ระบบเซนเซอร์: โมดูลตรวจจับสัญญาณกล้ามเนื้อ EMG Sensor อ่านค่าแบบเรียลไทม์',
+                    'การแสดงผลและโต้ตอบ: หน้าจอ OLED SH1106G พร้อมโมดูลเสียง DFPlayer Mini และปุ่มควบคุม 2 ปุ่ม',
+                    'ระบบแจ้งเตือน: เชื่อมต่อ Telegram Bot API เพื่อส่งข้อความแจ้งเตือนเข้าสมาร์ทโฟนทันที'
+                ]
+            },
+            game: {
+                badge: 'Game Design & Scripting',
+                title: 'Game Development (Python & Lua)',
+                image: '',
+                descHead: 'ภาพรวมและแนวคิดผลงาน',
+                desc: 'การออกแบบและพัฒนาเกมทั้งในรูปแบบ 2 มิติและ 3 มิติ โดยฝึกฝนตั้งแต่การวางโครงสร้างลอจิกของเกม การจัดการแอนิเมชัน ไปจนถึงการออกแบบประสบการณ์ผู้เล่น',
+                highlightsHead: 'รายละเอียดทางเทคนิค / จุดเด่นของผลงาน',
+                highlights: [
+                    'การพัฒนาเกม 2D ด้วย Python: ใช้ไลบรารีมาตรฐาน (เช่น turtle และ random) ร่วมกับสไปรต์ (.gif)',
+                    'การสร้างโลก 3D ใน Roblox Studio: ออกแบบฉาก ระบบฟิสิกส์ และเขียนสคริปต์ด้วยภาษา Lua',
+                    'ทักษะที่ได้: การคิดเชิงอัลกอริทึม การจัดการสถานะของเกม และการดีบักโค้ดอย่างเป็นระบบ'
+                ]
+            },
+            multimedia: {
+                badge: 'Multimedia & Content Production',
+                title: 'Multimedia Production & Design',
+                image: '',
+                descHead: 'ภาพรวมและแนวคิดผลงาน',
+                desc: 'ผลงานด้านการผลิตสื่อวิดีโอเพื่อการศึกษาและเทคโนโลยี การถ่ายทำหนังสั้น รวมถึงการออกแบบสื่อกราฟิกและอินเทอร์เฟซเพื่อสื่อสารข้อมูลให้น่าสนใจ',
+                highlightsHead: 'รายละเอียดทางเทคนิค / จุดเด่นของผลงาน',
+                highlights: [
+                    'กระบวนการผลิตวิดีโอครบวงจร: วางแผน ถ่ายทำ จัดแสงเสียง และตัดต่อลำดับภาพ',
+                    'การออกแบบสื่อกราฟิกและ UI/UX: ใช้ Figma และ Canva ในการออกแบบโปสเตอร์และโครงร่างงาน',
+                    'ผ่านการอบรมหลักสูตรด้าน Video Production and Design เพื่อยกระดับคุณภาพงาน'
+                ]
+            },
+            'web-dev': {
+                badge: 'Web & UI/UX',
+                title: 'Web Development and Design',
+                image: '',
+                descHead: 'ภาพรวมและแนวคิดผลงาน',
+                desc: 'การออกแบบและพัฒนาเว็บไซต์ที่เน้นทั้งโครงสร้างโค้ดที่สะอาดและประสบการณ์ผู้ใช้งาน (UX/UI) ตั้งแต่การวางเลย์เอาต์ จัดสีและฟอนต์ ไปจนถึงการทำหน้าเว็บแบบ Responsive และการใส่ลูกเล่นการโต้ตอบ',
+                highlightsHead: 'รายละเอียดทางเทคนิค / จุดเด่นของผลงาน',
+                highlights: [
+                    'โครงสร้างและสไตล์หน้าเว็บ: พัฒนาด้วย HTML5 และ CSS3 จัดเลย์เอาต์ด้วย Flexbox และ Grid ให้รองรับหลากหลายขนาดหน้าจอ',
+                    'การออกแบบ UX/UI และต้นแบบ: วางโครงสร้างหน้าเว็บและระบบนำทางให้ใช้งานง่าย ต่อยอดจากการอบรมด้าน UX/UI และ Figma',
+                    'การโต้ตอบและแอนิเมชัน: เติมการเปลี่ยนสถานะ การเลื่อนไปยังส่วนที่สนใจ และหน้าต่างรายละเอียดแบบ Modal เพื่อความลื่นไหลในการใช้งาน'
+                ]
+            },
+            'cert-1': {
+                badge: 'เกียรติบัตร #1 • CSKU Open House 2026 Project Contest',
+                title: 'การแข่งขันโปรเจกต์ IoT: Smart Muscle Hustle (รางวัลรองชนะเลิศอันดับ 2)',
+                image: 'S__24166406.jpg',
+                descHead: 'รายละเอียดรางวัลและผลงานที่นำเสนอ',
+                desc: 'ได้รับรางวัลรองชนะเลิศอันดับ 2 (เงินรางวัล 500 บาท) จากการแข่งขัน CSKU Open House 2026 Project Contest ภาควิชาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์ ด้วยโครงงานอุปกรณ์ตรวจวัดสัญญาณกล้ามเนื้อแบบเรียลไทม์ Smart Muscle Hustle',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'ออกแบบและพัฒนาต้นแบบฮาร์ดแวร์และซอฟต์แวร์ให้ใช้งานได้จริง',
+                    'ฝึกการนำเสนอแนวคิดโครงงาน การสาธิตการทำงาน และการตอบคำถามเชิงเทคนิคต่อคณะกรรมการ'
+                ]
+            },
+            'cert-2': {
+                badge: 'เกียรติบัตร #2 • หลักสูตรการเขียนโปรแกรม',
+                title: 'Python Arcade: Create, Code, Play',
+                image: 'S__24182799.jpg',
+                descHead: 'รายละเอียดหลักสูตร',
+                desc: 'เข้าร่วมอบรมและปฏิบัติการเขียนโปรแกรมภาษา Python เพื่อสร้างเกมและสื่อเชิงโต้ตอบ เรียนรู้ตั้งแต่พื้นฐานโครงสร้างภาษาไปจนถึงการสร้างเกมที่เล่นได้จริง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เข้าใจหลักการเขียนโค้ดภาษา Python ผ่านการสร้างเกม (Game-Based Learning)',
+                    'ฝึกวางระบบลอจิก การควบคุมวัตถุ และการจัดการเหตุการณ์ในโปรแกรม'
+                ]
+            },
+            'cert-3': {
+                badge: 'เกียรติบัตร #7 • KMITL K-Engineering',
+                title: 'เวิร์กช็อป K-Engineering: การเขียนโค้ดพื้นฐาน (สจล.)',
+                image: 'S__24182796.jpg',
+                descHead: 'รายละเอียดกิจกรรม',
+                desc: 'เข้าร่วมกิจกรรมเวิร์กช็อปในงาน K-Engineering ของสถาบันเทคโนโลยีพระจอมเกล้าเจ้าคุณทหารลาดกระบัง (KMITL) ในหัวข้อพื้นฐานการเขียนโค้ด',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'ปูพื้นฐานแนวคิดเชิงคำนวณ (Computational Thinking) และโครงสร้างการเขียนโปรแกรม',
+                    'ทดลองเขียนโค้ดแก้โจทย์ปัญหาตามแนวทางวิศวกรรม'
+                ]
+            },
+            'cert-4': {
+                badge: 'เกียรติบัตร #8 • KMITL K-Engineering',
+                title: 'เวิร์กช็อป K-Engineering: ปัญญาประดิษฐ์พื้นฐานและความมั่นคงปลอดภัยทางไซเบอร์',
+                image: 'S__24182798.jpg',
+                descHead: 'รายละเอียดกิจกรรม',
+                desc: 'เข้าร่วมเวิร์กช็อป K-Engineering ของ สจล. เรียนรู้หลักการทำงานเบื้องต้นของปัญญาประดิษฐ์ (AI) ควบคู่กับแนวคิดด้านความมั่นคงปลอดภัยทางไซเบอร์ (Cybersecurity)',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เข้าใจภาพรวมการทำงานของโมเดล AI และการประยุกต์ใช้ในงานเทคโนโลยีสมัยใหม่',
+                    'เรียนรู้หลักการป้องกันข้อมูลและความปลอดภัยทางไซเบอร์ขั้นพื้นฐาน'
+                ]
+            },
+            'cert-5': {
+                badge: 'เกียรติบัตร #12 • KMUTT Thai MOOC',
+                title: 'Fundamentals of the C Programming Language (5 Hours Learning)',
+                image: '',
+                descHead: 'รายละเอียดหลักสูตรออนไลน์',
+                desc: 'สำเร็จการศึกษาและผ่านการประเมินหลักสูตรออนไลน์จากมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT) บนแพลตฟอร์ม Thai MOOC รวมระยะเวลาเรียนรู้ 5 ชั่วโมง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เรียนรู้โครงสร้างภาษา C ชนิดข้อมูล ตัวแปร เงื่อนไข และลูปการทำงาน',
+                    'ต่อยอดพื้นฐานภาษา C ไปใช้ในการเขียนโปรแกรมควบคุมไมโครคอนโทรลเลอร์ (ESP32 / Arduino)'
+                ]
+            },
+            'cert-6': {
+                badge: 'เกียรติบัตร #13 • KMUTT Online Course',
+                title: 'Python for Beginners (15 Hours Learning)',
+                image: '',
+                descHead: 'รายละเอียดหลักสูตรออนไลน์',
+                desc: 'สำเร็จหลักสูตรเกียรติบัตรออนไลน์ Python for Beginners ของมหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี (KMUTT) รวมระยะเวลาเรียนรู้ 15 ชั่วโมง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เข้าใจไวยากรณ์ภาษา Python ตั้งแต่ระดับเริ่มต้นจนถึงการเขียนฟังก์ชันและจัดการโครงสร้างข้อมูล',
+                    'ฝึกเขียนโปรแกรมแก้โจทย์ปัญหาอย่างเป็นลำดับขั้นตอน'
+                ]
+            },
+            'cert-7': {
+                badge: 'เกียรติบัตร #11 • Multimedia Online Course',
+                title: 'Video Production & Design (6 Hours Learning)',
+                image: 'S__24182792.jpg',
+                descHead: 'รายละเอียดหลักสูตรออนไลน์',
+                desc: 'สำเร็จหลักสูตรเกียรติบัตรออนไลน์ด้านการผลิตและการออกแบบสื่อวิดีโอ รวมระยะเวลาเรียนรู้ 6 ชั่วโมง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เรียนรู้กระบวนการวางแผนงานวิดีโอ การจัดองค์ประกอบภาพ และเทคนิคการตัดต่อ',
+                    'ประยุกต์ใช้ในการผลิตสื่อวิดีโอเพื่อการศึกษาและนำเสนอโครงงาน'
+                ]
+            },
+            'cert-8': {
+                badge: 'เกียรติบัตร #14 • Hardware & Maintenance',
+                title: 'หลักสูตรซ่อม-ประกอบ Computer และอุปกรณ์ Hardware ต่างๆ (สถาบันแสงทองโทรทัศน์)',
+                image: '',
+                descHead: 'รายละเอียดการอบรม',
+                desc: 'เข้าร่วมการอบรมเชิงปฏิบัติการด้านการตรวจซ่อม การประกอบเครื่องคอมพิวเตอร์ และทำความเข้าใจการทำงานของอุปกรณ์ฮาร์ดแวร์ ณ สถาบันแสงทองโทรทัศน์',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'รู้จักหน้าที่และการเชื่อมต่อชิ้นส่วนฮาร์ดแวร์ภายในคอมพิวเตอร์ทุกส่วน',
+                    'ฝึกทักษะการประกอบเครื่อง การตรวจเช็กอาการเสีย และการบำรุงรักษาระบบคอมพิวเตอร์'
+                ]
+            },
+            'cert-9': {
+                badge: 'เกียรติบัตร #3 • FIET Series Workshop (Pre-U KMUTT 1 ดาว)',
+                title: 'FIET Series Workshop (CMM): สัมผัสและออกแบบ UX/UI ด้วยโปรแกรม Figma',
+                image: 'S__24182795.jpg',
+                descHead: 'รายละเอียดเวิร์กช็อป',
+                desc: 'เข้าร่วมกิจกรรม FIET Series Workshop ของสาขาวิชาคอมพิวเตอร์และเทคโนโลยีสารสนเทศ (CMM) คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'ฝึกออกแบบ User Experience (UX) และ User Interface (UI) ผ่านเครื่องมือ Figma',
+                    'เรียนรู้การจัดวางองค์ประกอบหน้าจอและสร้างต้นแบบแอปพลิเคชัน (Prototype) ที่ใช้งานง่าย'
+                ]
+            },
+            'cert-10': {
+                badge: 'เกียรติบัตร #5 • FIET Series Workshop (Pre-U KMUTT 1 ดาว)',
+                title: 'FIET Series Workshop (ECT): On Air On Error สัมผัสเบื้องหลังของ Production',
+                image: 'S__24190984.jpg',
+                descHead: 'รายละเอียดเวิร์กช็อป',
+                desc: 'เข้าร่วมกิจกรรม FIET Series Workshop ของสาขาวิชาเทคโนโลยีและสื่อสารการศึกษา (ECT) คณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เรียนรู้กระบวนการทำงานเบื้องหลังการผลิตสื่อและระบบออกอากาศจริง (On Air Production)',
+                    'ฝึกการทำงานร่วมกันเป็นทีมและการแก้ไขปัญหาเฉพาะหน้าในกองถ่ายทำ'
+                ]
+            },
+            'cert-11': {
+                badge: 'เกียรติบัตร #15 • KMUTT Computer Engineering',
+                title: 'Workshop คณะวิศวกรรมคอมพิวเตอร์ มจธ. (KMUTT)',
+                image: '',
+                descHead: 'รายละเอียดกิจกรรม',
+                desc: 'เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิชาวิศวกรรมคอมพิวเตอร์ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี เพื่อเรียนรู้แนวทางการพัฒนาระบบคอมพิวเตอร์ทั้งด้านซอฟต์แวร์และฮาร์ดแวร์',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เปิดประสบการณ์การเรียนรู้ในห้องปฏิบัติการด้านวิศวกรรมคอมพิวเตอร์ระดับมหาวิทยาลัย',
+                    'เข้าใจการเชื่อมโยงระหว่างสถาปัตยกรรมคอมพิวเตอร์กับการเขียนโปรแกรมประยุกต์'
+                ]
+            },
+            'cert-12': {
+                badge: 'เกียรติบัตร #16 • KMUTT Electronic & Telecommunication',
+                title: 'Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มจธ. (KMUTT)',
+                image: '',
+                descHead: 'รายละเอียดกิจกรรม',
+                desc: 'เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เรียนรู้พื้นฐานวงจรอิเล็กทรอนิกส์ สัญญาณ และการสื่อสารข้อมูล',
+                    'เสริมความเข้าใจด้านฮาร์ดแวร์และเซนเซอร์สำหรับต่อยอดงานด้าน Embedded Systems และ IoT'
+                ]
+            },
+            'cert-13': {
+                badge: 'เกียรติบัตร #9 • IT KMUTT Competition',
+                title: 'การแข่งขัน CodeVenture: High School Coding Challenge (คณะ IT KMUTT)',
+                image: 'S__24166404.jpg',
+                descHead: 'รายละเอียดการแข่งขัน',
+                desc: 'เข้าร่วมการแข่งขันเขียนโปรแกรมระดับมัธยมศึกษาตอนปลายรายการ CodeVenture: High School Coding Challenge จัดโดยคณะเทคโนโลยีสารสนเทศ มจธ.',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'ฝึกทักษะการวิเคราะห์โจทย์ การออกแบบอัลกอริทึม และการเขียนโค้ดภายใต้เวลาที่กำหนด',
+                    'สะสมประสบการณ์การแข่งขันทักษะการเขียนโปรแกรมร่วมกับนักเรียนจากหลากหลายโรงเรียน'
+                ]
+            },
+            'cert-14': {
+                badge: 'เกียรติบัตร #10 • IT KMUTT Assessment',
+                title: 'การสอบประเมินทักษะด้านคอมพิวเตอร์ Digital Competency (คณะ IT KMUTT)',
+                image: '',
+                descHead: 'รายละเอียดการสอบประเมิน',
+                desc: 'เข้าร่วมการสอบวัดระดับและประเมินสมรรถนะด้านดิจิทัลและคอมพิวเตอร์ (Digital Competency) จัดโดยคณะเทคโนโลยีสารสนเทศ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'ประเมินความพร้อมด้านความรู้พื้นฐานคอมพิวเตอร์ เทคโนโลยีดิจิทัล และการคิดเชิงตรรกะ',
+                    'ใช้ผลลัพธ์เป็นแนวทางในการพัฒนาทักษะด้านเทคโนโลยีสารสนเทศอย่างต่อเนื่อง'
+                ]
+            },
+            'cert-15': {
+                badge: 'เกียรติบัตร #6 • IT KMUTT Workshop',
+                title: 'Workshop UX/UI 101 Vibe with AI: ถอดรหัส UX/UI ปรับ Vibe ให้โดนใจ สปีดงานไวด้วย AI',
+                image: 'S__24166405.jpg',
+                descHead: 'รายละเอียดเวิร์กช็อป',
+                desc: 'เข้าร่วมเวิร์กช็อปเชิงปฏิบัติการของคณะเทคโนโลยีสารสนเทศ มจธ. เรียนรู้การออกแบบ UX/UI ยุคใหม่ควบคู่กับการใช้เครื่องมือ AI ช่วยเร่งกระบวนการออกแบบ',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เข้าใจหลักการออกแบบ UX/UI และการจัด Mood & Tone ให้ตอบโจทย์ผู้ใช้งาน',
+                    'ประยุกต์ใช้ AI เป็นผู้ช่วยสร้างไอเดียและต้นแบบงานออกแบบได้อย่างรวดเร็ว'
+                ]
+            },
+            'cert-16': {
+                badge: 'เกียรติบัตร #4 • FIET KMUTT Open House (Pre-U KMUTT 1 ดาว)',
+                title: 'งาน Open House คณะ FIET KMUTT และกิจกรรม Workshop',
+                image: '',
+                descHead: 'รายละเอียดกิจกรรม',
+                desc: 'เข้าร่วมงานเปิดบ้าน Open House และเวิร์กช็อปเชิงปฏิบัติการของคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง',
+                highlightsHead: 'ทักษะและประสบการณ์ที่ได้รับ',
+                highlights: [
+                    'เรียนรู้หลักสูตรและแนวทางการเรียนการสอนด้านเทคโนโลยีและสื่อมัลติมีเดียของคณะ FIET',
+                    'สะสมดาวประทับในโครงการ Pre-U KMUTT ร่วมกับกิจกรรม FIET Series Workshop ครบชุด'
+                ]
+            }
+        };
+
+        const modal = document.getElementById('projectModal');
+        const closeBtn = document.getElementById('modalCloseBtn');
+        const skillButtons = Array.from(document.querySelectorAll('.skill-tag'));
+        let activeSkillBtn = null;
+        let activeSkillTimer = null;
+        let highlightedCard = null;
+        let highlightTimer = null;
+
+        function clearActiveSkill() {
+            if (activeSkillTimer) {
+                clearTimeout(activeSkillTimer);
+                activeSkillTimer = null;
+            }
+            if (activeSkillBtn) {
+                activeSkillBtn.classList.remove('is-active');
+                activeSkillBtn = null;
+            }
+        }
+
+        function clearCardHighlight() {
+            if (highlightTimer) {
+                clearTimeout(highlightTimer);
+                highlightTimer = null;
+            }
+            if (highlightedCard) {
+                highlightedCard.classList.remove('target-highlight');
+                highlightedCard = null;
+            }
+        }
+
+        function openModal(key, sourceSkillBtn = null) {
+            const data = detailsData[key];
+            if (!data) return;
+
+            document.getElementById('modalBadge').textContent = data.badge;
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalDescHead').textContent = data.descHead;
+            document.getElementById('modalDesc').textContent = data.desc;
+            document.getElementById('modalHighlightsHead').textContent = data.highlightsHead;
+
+            const banner = document.getElementById('modalBanner');
+            if (data.image && data.image.trim() !== '') {
+                banner.src = data.image;
+                banner.style.display = 'block';
+            } else {
+                banner.style.display = 'none';
+            }
+
+            const list = document.getElementById('modalHighlights');
+            list.innerHTML = '';
+            data.highlights.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            if (sourceSkillBtn) {
+                modal.dataset.linkedSkill = 'true';
+            } else {
+                delete modal.dataset.linkedSkill;
+            }
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            if (modal.dataset.linkedSkill === 'true') {
+                clearActiveSkill();
+                delete modal.dataset.linkedSkill;
+            }
+        }
+
+        /* --- กดทักษะแล้วขึ้นสี + เด้งเข้าเนื้อหาที่ตรงกัน + กลับเดิมเมื่อออก --- */
+        skillButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                clearActiveSkill();
+                clearCardHighlight();
+
+                btn.classList.add('is-active');
+                activeSkillBtn = btn;
+
+                const modalKey = btn.getAttribute('data-skill-modal');
+                if (modalKey) {
+                    openModal(modalKey, btn);
+                    return;
+                }
+
+                const targetKey = btn.getAttribute('data-skill-target');
+                const targetEl = document.querySelector(`[data-detail-key="${targetKey}"]`);
+
+                if (targetEl) {
+                    targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    highlightedCard = targetEl;
+                    targetEl.classList.add('target-highlight');
+
+                    highlightTimer = setTimeout(() => {
+                        clearCardHighlight();
+                    }, 1800);
+                }
+
+                activeSkillTimer = setTimeout(() => {
+                    if (activeSkillBtn === btn) {
+                        clearActiveSkill();
+                    }
+                }, 1800);
+            });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (!activeSkillBtn || modal.classList.contains('active')) return;
+            const rect = activeSkillBtn.getBoundingClientRect();
+            const outOfView = rect.bottom < 70 || rect.top > window.innerHeight;
+            if (outOfView) {
+                clearActiveSkill();
+            }
+        }, { passive: true });
+
+        document.querySelectorAll('.project-card, .cert-card, .activity-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const key = card.getAttribute('data-detail-key');
+                openModal(key);
+            });
+        });
+
+        closeBtn.addEventListener('click', closeModal);
+
+        modal.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        /* --- ไฮไลต์เมนูสีส้ม + ขีดใต้เฉพาะตอนอยู่เมนูนั้น --- */
+        const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+        const navTargets = navLinks
+            .map(link => {
+                const target = document.querySelector(link.getAttribute('href'));
+                return target ? { link, target } : null;
+            })
+            .filter(Boolean);
+
+        function setActiveNavLink(activeLink) {
+            navLinks.forEach(item => {
+                item.classList.toggle('active', item === activeLink);
+            });
+        }
+
+        function updateActiveMenuOnScroll() {
+            const scrollPos = window.scrollY + 140;
+            let currentLink = null;
+
+            for (const { link, target } of navTargets) {
+                const top = target.offsetTop;
+                const bottom = top + target.offsetHeight;
+                if (scrollPos >= top && scrollPos < bottom) {
+                    currentLink = link;
+                    break;
+                }
+            }
+
+            setActiveNavLink(currentLink);
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                setActiveNavLink(link);
+            });
+        });
+
+        window.addEventListener('scroll', updateActiveMenuOnScroll, { passive: true });
+        window.addEventListener('load', updateActiveMenuOnScroll);
+    </script>
+
+</body>
+</html>
