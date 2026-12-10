@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Methawin Budpreecha</title>
-    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-dark: #080d1a;
@@ -20,7 +20,7 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Prompt', sans-serif;
+            font-family: 'IBM Plex Sans Thai', sans-serif;
         }
         html {
             scroll-behavior: smooth;
@@ -153,6 +153,9 @@
             word-break: keep-all;
             overflow-wrap: break-word;
         }
+        .keep-line {
+            white-space: nowrap;
+        }
 
         .btn {
             display: inline-block;
@@ -180,7 +183,6 @@
                 radial-gradient(circle at bottom left, rgba(209, 93, 60, 0.06), transparent 45%);
         }
 
-        /* เส้นคั่นหน้าบาง ๆ ฟ้า-ส้ม สลับกัน */
         section::before, footer[id]::before {
             content: '';
             position: absolute;
@@ -240,7 +242,8 @@
             width: 100%;
             aspect-ratio: 1/1;
             background: linear-gradient(135deg, rgba(2, 130, 185, 0.2), rgba(209, 93, 60, 0.15));
-            border-radius: 12px;
+            border-radius: 14px;
+            border: 2px solid rgba(56, 189, 248, 0.28);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -248,8 +251,16 @@
             overflow: hidden;
             padding: 0.75rem;
             text-align: center;
+            position: relative;
         }
-        .profile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .profile-img.has-photo { padding: 0; }
+        .profile-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            display: block;
+        }
 
         .about-cards-grid {
             display: grid;
@@ -533,7 +544,6 @@
         }
         .view-more { display: inline-block; font-size: 0.85rem; color: var(--accent-blue); font-weight: 600; margin-top: auto; }
 
-        /* ตัวเลื่อนหลายรูปบนการ์ด */
         .card-slider-btn {
             position: absolute;
             top: 50%;
@@ -592,7 +602,6 @@
             z-index: 3;
         }
 
-        /* ตัวเลื่อนรูปใน Modal */
         .modal-gallery { display: none; margin-bottom: 1.5rem; }
         .modal-gallery.active { display: block; }
         .modal-stage {
@@ -793,6 +802,7 @@
             section::before, footer[id]::before { left: 5%; right: 5%; }
             [data-detail-key] { scroll-margin-top: 120px; }
             .hero { padding-top: 7.5rem; min-height: auto; padding-bottom: 4rem; }
+            .keep-line { white-space: normal; }
             .about-intro, .about-cards-grid, .activities-grid, .projects-grid, .certs-grid {
                 grid-template-columns: 1fr;
                 gap: 1.35rem;
@@ -835,7 +845,7 @@
     <section class="hero">
         <div class="hero-content">
             <h1>สวัสดีครับ, ผม <span>เมธวิน บุศย์ปรีชา</span></h1>
-            <p>Portfolio สำหรับยื่นเข้าคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์ประยุกต์-มัลติมีเดีย มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี รอบ Fast Track</p>
+            <p>Portfolio สำหรับยื่นเข้าคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์ประยุกต์-มัลติมีเดีย มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี <span class="keep-line">โครงการ CMM Productive Fast Track</span></p>
             <a href="#projects" class="btn">ดูผลงานของผม</a>
         </div>
     </section>
@@ -844,7 +854,10 @@
         <h2 class="section-title">เกี่ยวกับฉัน</h2>
         <div class="about-panel">
             <div class="about-intro">
-                <div class="profile-img"><span class="card-placeholder-text">[ใส่รูปโปรไฟล์ของคุณที่นี่]</span></div>
+                <div class="profile-img has-photo" id="profileImgBox">
+                    <img id="profilePhoto" src="S__24936453.jpg" alt="รูปโปรไฟล์ เมธวิน บุศย์ปรีชา">
+                    <span class="card-placeholder-text" id="profilePlaceholder" style="display: none;">[ใส่รูปโปรไฟล์ของคุณที่นี่]</span>
+                </div>
                 <div>
                     <h3>ประวัติส่วนตัว & ความสนใจ</h3>
                     <p style="margin-top: 0.75rem; color: var(--text-muted);">
@@ -882,7 +895,7 @@
                             <span>โรงเรียนสารสาสน์วิเทศศึกษา</span>
                         </div>
                         <div class="edu-step">
-                            <strong>มัธยมศึกษาตอนปลาย G.7-G.12 แผนกศิลป์-คอมพิวเตอร์</strong>
+                            <strong>มัธยมศึกษาตอนปลาย G.10-G.12 แผนกศิลป์-คอมพิวเตอร์</strong>
                             <span>โรงเรียนสารสาสน์วิเทศศึกษา</span>
                         </div>
                     </div>
@@ -924,7 +937,7 @@
             <button type="button" class="skill-tag" data-skill-target="act-3">Photography & Camera</button>
             <button type="button" class="skill-tag" data-skill-target="cert-2">Python & C</button>
             <button type="button" class="skill-tag" data-skill-target="game">Game Design</button>
-            <button type="button" class="skill-tag" data-skill-target="muscle">ESP32 / Arduino IoT</button>
+            <button type="button" class="skill-tag" data-skill-target="muscle">Interactive Hardware/IoT Prototyping</button>
             <button type="button" class="skill-tag" data-skill-target="multimedia">Video Production</button>
             <button type="button" class="skill-tag" data-skill-modal="lang-en">ภาษาอังกฤษระดับ B1</button>
         </div>
@@ -934,11 +947,11 @@
         <h2 class="section-title">กิจกรรมและประสบการณ์</h2>
         <div class="activities-grid">
             <div class="activity-card" data-detail-key="act-1">
-                <div class="activity-img"><img src="S__24190979.jpg" alt="SWS Academic Day"></div>
+                <div class="activity-img"><img src="S__24190979.jpg" alt="Academic Day 2026 Forza Horizon 6"></div>
                 <div class="activity-info">
-                    <span class="activity-meta">SWS ACADEMIC DAY 2026</span>
-                    <h3>ซุ้มจำลองการขับรถ Forza Horizon & ความรู้ด้านการจราจร</h3>
-                    <p>จัดซุ้มจำลองการขับรถบนถนนผ่านเกม Forza Horizon พร้อมทำหน้าที่ออกแบบแบนเนอร์โปรโมทและให้ความรู้ด้านการจราจร</p>
+                    <span class="activity-meta">ACADEMIC DAY 2026 • โซนวิทย์-เทคโนโลยี</span>
+                    <h3>จำลองการขับรถบนท้องถนนด้วย FORZA HORIZON 6 & ความรู้กฎจราจร</h3>
+                    <p>จัดซุ้มให้ความรู้ร่วมกับเพื่อนอีก 9 คน ในวันวิชาการโรงเรียนสารสาสน์วิเทศศึกษา ทำหน้าที่วิทยากรให้ความรู้กับเด็กๆ ออกแบบโปสเตอร์โปรโมทและแบนเนอร์ให้ความรู้ รวมถึงคุมภาพรวมทั้งหมดของซุ้ม</p>
                     <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
                 </div>
             </div>
@@ -1016,7 +1029,7 @@
             <div class="cert-card" data-detail-key="cert-1"><div class="cert-img"><img src="S__24166406.jpg" alt="Smart Muscle Hustle รองชนะเลิศอันดับ 2"></div><div class="cert-info"><span class="cert-org">รางวัลรองชนะเลิศอันดับ 2 • CSKU Open House 2026</span><h3>1. การแข่งขันโปรเจกต์ IoT: Smart Muscle Hustle</h3><p>ได้รับรางวัลรองชนะเลิศอันดับ 2 จากการแข่งขันโครงงานนวัตกรรม IoT Smart Muscle Hustle</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-2"><div class="cert-img"><img src="S__24182799.jpg" alt="Python Arcade"></div><div class="cert-info"><span class="cert-org">หลักสูตรการเขียนโปรแกรม</span><h3>2. Python Arcade: Create, Code, Play</h3><p>เข้าร่วมหลักสูตรพัฒนาเกมและลอจิกการเขียนโปรแกรมด้วยภาษา Python</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-9"><div class="cert-img"><img src="S__24182795.jpg" alt="FIET Series Workshop Figma"></div><div class="cert-info"><span class="cert-org">FIET CMM • Pre-U KMUTT (1 ดาว)</span><h3>3. FIET Series Workshop: สัมผัสและออกแบบ UX/UI ด้วย Figma</h3><p>เข้าร่วมเวิร์กช็อปออกแบบ UX/UI ด้วย Figma และได้รับดาวประทับ Pre-U KMUTT 1 ดวง</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
-            <div class="cert-card" data-detail-key="cert-16"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 4]</span></div><div class="cert-info"><span class="cert-org">FIET KMUTT • Pre-U KMUTT (1 ดาว)</span><h3>4. Open House FIET KMUTT & Workshop</h3><p>เข้าร่วมงาน Open House และ Workshop คณะ FIET รับดาวประทับ Pre-U KMUTT 1 ดวง</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
+            <div class="cert-card" data-detail-key="cert-16"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 4]</span></div><div class="cert-info"><span class="cert-org">FIET KMUTT </span><h3>4. Open House FIET KMUTT & Workshop</h3><p>เข้าร่วมงาน Open House และ Workshop คณะ FIET </p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-10"><div class="cert-img"><img src="S__24190984.jpg" alt="On Air On Error"></div><div class="cert-info"><span class="cert-org">FIET ECT • Pre-U KMUTT (1 ดาว)</span><h3>5. FIET Series Workshop: On Air On Error</h3><p>สัมผัสเบื้องหลังงาน Production และได้รับดาวประทับ Pre-U KMUTT 1 ดวง</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-15"><div class="cert-img"><img src="S__24166405.jpg" alt="UX/UI 101 Vibe with AI"></div><div class="cert-info"><span class="cert-org">คณะเทคโนโลยีสารสนเทศ • KMUTT</span><h3>6. Workshop UX/UI 101 Vibe with AI</h3><p>ถอดรหัส UX/UI ปรับ Vibe ให้โดนใจ สปีดงานไวด้วย AI จัดโดยคณะ IT KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-3"><div class="cert-img"><img src="S__24182796.jpg" alt="KMITL การเขียนโค้ดพื้นฐาน"></div><div class="cert-info"><span class="cert-org">KMITL K-Engineering</span><h3>7. เวิร์กช็อปการเขียนโค้ดพื้นฐาน</h3><p>เข้าร่วมเวิร์กช็อป K-Engineering ด้านพื้นฐานการเขียนโปรแกรมของ สจล.</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
@@ -1027,7 +1040,7 @@
             <div class="cert-card" data-detail-key="cert-6"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 12]</span></div><div class="cert-info"><span class="cert-org">KMUTT (15 ชม.)</span><h3>12. Python for Beginners</h3><p>ผ่านหลักสูตรออนไลน์การเขียนโปรแกรม Python สำหรับผู้เริ่มต้น (15 Hours Learning)</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-8"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 13]</span></div><div class="cert-info"><span class="cert-org">สถาบันแสงทองโทรทัศน์</span><h3>13. อบรมซ่อม-ประกอบ Computer และอุปกรณ์ Hardware</h3><p>ผ่านการอบรมเชิงปฏิบัติการซ่อมและประกอบคอมพิวเตอร์รวมถึงอุปกรณ์ฮาร์ดแวร์</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-11"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 14]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมคอมพิวเตอร์ • KMUTT</span><h3>14. Workshop คณะวิศวกรรมคอมพิวเตอร์ มจธ.</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปเชิงปฏิบัติการของภาควิชาวิศวกรรมคอมพิวเตอร์ KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
-            <div class="cert-card" data-detail-key="cert-12"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 15]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมอิเล็กทรอนิกส์ฯ • KMUTT</span><h3>15. Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปของคณะวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
+            <div class="cert-card" data-detail-key="cert-12"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 15]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมอิเล็กทรอนิกส์ฯ • KMUTT</span><h3>15. Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
         </div>
     </section>
 
@@ -1058,7 +1071,7 @@
     </div>
 
     <footer id="contact">
-        <p>ติดต่อ: methawin.contact@email.com | โทร: 08X-XXX-XXXX</p>
+        <p>ติดต่อ: tawanchaychomnaree@gmail.com | โทร: 0969245293</p>
         <p style="margin-top: 0.5rem;">© 2026 Methawin Budpreecha. All Rights Reserved.</p>
     </footer>
 
@@ -1066,15 +1079,19 @@
         /* เพิ่มรูป 2 รูปขึ้นไปได้ใน images: ['รูป1.jpg', 'รูป2.jpg', 'รูป3.jpg'] ของแต่ละรายการ */
         const detailsData = {
             transcript: {
-                badge: 'GPAX 5 เทอม : 2.87',
-                title: 'GPAX 5 เทอม : 2.87',
+                badge: 'GPAX 5 เทอม : 2.87 • เอกสาร 2 หน้า',
+                title: 'Transcript ผลการเรียนสะสม 5 ภาคเรียน (2 หน้า)',
                 images: [
-                    // ใส่ชื่อไฟล์รูปใบ Transcript 2 รูปขึ้นไป เช่น 'transcript_p1.jpg', 'transcript_p2.jpg'
+                    'S__24584197.jpg',
+                    'S__24584198.jpg'
                 ],
                 descHead: 'สรุปผลการเรียน (GPAX 5 เทอม)',
-                desc: 'GPAX 5 เทอม : 2.87',
-                highlightsHead: 'รายละเอียด GPAX 5 เทอม',
-                highlights: ['GPAX 5 เทอม : 2.87']
+                desc: 'ผลการเรียนสะสม 5 ภาคเรียน (GPAX 5 เทอม : 2.87) สามารถกดปุ่มลูกศรหรือจุดด้านล่างเพื่อเลื่อนดู Transcript หน้า 1 และหน้า 2',
+                highlightsHead: 'รายละเอียด Transcript 2 หน้า',
+                highlights: [
+                    'หน้า 1: บันทึกผลการเรียนรายวิชาและหน่วยกิตสะสม',
+                    'หน้า 2: สรุปผลคะแนนและเกรดเฉลี่ยสะสม (GPAX 5 เทอม : 2.87)'
+                ]
             },
             'lang-en': {
                 badge: 'ทักษะภาษา • CEFR B1', title: 'ภาษาอังกฤษระดับ B1 (Intermediate)', images: ['S__24895490.jpg'],
@@ -1084,9 +1101,16 @@
                 highlights: ['อ่านเอกสารอ้างอิง โค้ด เอกสาร SDK และคอร์สเรียนออนไลน์ภาษาอังกฤษได้คล่องขึ้น', 'ใช้สื่อสารและนำเสนอข้อมูลพื้นฐานด้านคอมพิวเตอร์และมัลติมีเดีย']
             },
             'act-1': {
-                badge: 'กิจกรรม • SWS Academic Day 2026', title: 'ซุ้มจำลองการขับรถบนถนน (Forza Horizon) & ให้ความรู้ด้านการจราจร', images: ['S__24190979.jpg', 'S__24895503.jpg', 'S__24895502.jpg'],
-                desc: 'ร่วมจัดซุ้มจำลองการขับรถบนถนนในงาน SWS Academic Day 2026 โดยใช้เกมจำลองอย่าง Forza Horizon เป็นสื่อกลางให้ผู้เข้าร่วมกิจกรรมได้ทดลองขับ พร้อมรับหน้าที่ออกแบบแบนเนอร์โปรโมทซุ้มและเป็นวิทยากรให้ความรู้เกี่ยวกับกฎและมารยาทการจราจร',
-                highlights: ['ออกแบบแบนเนอร์โปรโมทซุ้มกิจกรรมให้ดึงดูดและสื่อสารคอนเซปต์การเรียนรู้ได้ชัดเจน', 'ทำหน้าที่เป็นวิทยากรอธิบายความรู้ด้านการจราจรและพฤติกรรมการขับขี่อย่างปลอดภัยแก่ผู้เข้ามาเล่นซุ้ม', 'เชื่อมโยงสื่อเกมจำลองเข้ากับการเรียนรู้ในชีวิตจริงและการสื่อสารต่อผู้ชมหน้างาน']
+                badge: 'กิจกรรม • ACADEMIC DAY 2026 • กลุ่มสาระวิทยาศาสตร์และเทคโนโลยี',
+                title: 'ซุ้มจำลองการขับรถบนท้องถนนด้วย FORZA HORIZON 6 & ความรู้กฎจราจร',
+                images: ['S__24190979.jpg', 'S__24895503.jpg', 'S__24895502.jpg'],
+                desc: 'ผมและเพื่อนอีก 9 คนได้ร่วมกันจัดทำซุ้มให้ความรู้ในโซนกลุ่มสาระวิทยาศาสตร์และเทคโนโลยี ของงานวันวิชาการโรงเรียนสารสาสน์วิเทศศึกษา (Academic Day 2026) โดยเปิดประสบการณ์การจำลองการขับรถบนท้องถนนด้วยเกม FORZA HORIZON 6 ควบคู่กับการให้ความรู้เกี่ยวกับกฎการจราจรและการขับรถเบื้องต้นแก่ผู้เข้าร่วมงาน',
+                highlights: [
+                    'ร่วมจัดทำซุ้มให้ความรู้ในโซนกลุ่มสาระวิทยาศาสตร์และเทคโนโลยี วันวิชาการโรงเรียนสารสาสน์วิเทศศึกษา (Academic Day 2026) ร่วมกับเพื่อนอีก 9 คน',
+                    'รับหน้าที่เป็นวิทยากรให้ความรู้เกี่ยวกับกฎการจราจรและการขับรถเบื้องต้นแก่เด็กๆ ที่เข้าร่วมเล่นซุ้ม',
+                    'ออกแบบโปสเตอร์โปรโมทซุ้มและแบนเนอร์ให้ความรู้เกี่ยวกับการขับรถและการจราจร',
+                    'ดูแลและควบคุมภาพรวมทั้งหมดของซุ้มให้การดำเนินกิจกรรมและการทำงานเป็นทีมเป็นไปอย่างราบรื่น'
+                ]
             },
             'act-2': {
                 badge: 'กิจกรรม • งานวันต่อต้านยาเสพติด', title: 'ฝ่ายพร้อพ ออกแบบป้าย และภาพรวมขบวนพาเหรด', images: ['S__24190983.jpg', 'S__24895505.jpg', 'S__24895510.jpg', 'S__24895508.jpg'],
@@ -1104,7 +1128,7 @@
             },
             'act-4': {
                 badge: 'กิจกรรม • WORKSHOP FIET SERIES : CLICK YOUR VIBE!!', title: 'การออกแบบเว็บไซต์ KONGMOD (ของมด, ของหมด)', images: ['S__24895507.jpg', 'S__24895517.jpg', 'S__24895516.jpg', 'S__24895519.jpg'],
-                desc: 'ผลงานการออกแบบ UX/UI ชื่อ “KONGMOD” (ของมด, ของหมด) ใน WORKSHOP FIET SERIES “CLICK YOUR VIBE!! สัมผัสโลก UX/UI ผ่านงานดีไซน์” ที่ได้รับมอบหมายจากอาจารย์และรุ่นพี่ CMM ให้ออกแบบ UX/UI ร้านขายสินค้าออนไลน์ภายใน 30 นาที โดยรับหน้าที่คิดคอนเซปต์และออกแบบหน้า UI เริ่มจากชื่อ KONGMOD ที่มาจาก “ของ” (สินค้าที่จะขาย) และ “มด” (บางมด / ชื่อเรียกอย่างไม่เป็นทางการของ มจธ.) ใช้ตัวอักษรอ่านง่าย ทันสมัย เล่นอ็อบเจกต์ตัว O แทนด้วยเกียร์สีเหลือง จัดวางคอมโพเนนต์โดยได้แรงบันดาลใจจาก LAZADA ที่โทนสีสวย ใช้ง่าย ไม่รกตา และทันสมัย จนได้รับเลือกให้นำเสนอ ได้รับคำติชมจากคณะกรรมการและรุ่นพี่ ผ่านการทดสอบ และได้ประทับตรา Pre-U KMUTT ในเกียรติบัตร',
+                desc: 'ผลงานการออกแบบ UX/UI ชื่อ “KONGMOD” (ของมด, ของหมด) ใน WORKSHOP FIET SERIES “CLICK YOUR VIBE!! สัมผัสโลก UX/UI ผ่านงานดีไซน์” ที่ได้รับมอบหมายจากอาจารย์และรุ่นพี่ CMM ให้ออกแบบ UX/UI ร้านขายสินค้าฮาร์ดแวร์ออนไลน์ภายใน 30 นาที โดยรับหน้าที่คิดคอนเซปต์และออกแบบหน้า UI เริ่มจากชื่อ KONGMOD ที่มาจาก “ของ” (สินค้าที่จะขาย) และ “มด” (บางมด / ชื่อเรียกอย่างไม่เป็นทางการของ มจธ.) ใช้ตัวอักษรอ่านง่าย ทันสมัย เล่นอ็อบเจกต์ตัว O แทนด้วยเกียร์สีเหลือง จัดวางคอมโพเนนต์โดยได้แรงบันดาลใจจาก LAZADA ที่โทนสีสวย ใช้ง่าย ไม่รกตา และทันสมัย จนได้รับเลือกให้นำเสนอ ได้รับคำติชมจากคณะกรรมการและรุ่นพี่ ผ่านการทดสอบ และได้ประทับตรา Pre-U KMUTT ในเกียรติบัตร',
                 highlights: [
                     'ได้รับมอบหมายจากอาจารย์และรุ่นพี่ CMM ให้ออกแบบ UX/UI ร้านขายสินค้าออนไลน์ภายใน 30 นาที โดยรับหน้าที่คิดคอนเซปต์และออกแบบหน้า UI',
                     'คิดชื่อ “KONGMOD” (ของมด, ของหมด) จากไอเดียขายสินค้าฮาร์ดแวร์ให้นักศึกษา มจธ. (“ของ” = สินค้าที่จะขาย, “มด” = บางมด / มจธ.)',
@@ -1156,8 +1180,17 @@
             'cert-12': { badge: 'เกียรติบัตร #15 • KMUTT Electronic & Telecommunication', title: 'Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มจธ. (KMUTT)', images: ['S__24182789.jpg', 'S__24420371.jpg', 'S__24420370.jpg', 'S__24412179.jpg'], desc: 'เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี', highlights: ['เรียนรู้พื้นฐานวงจรอิเล็กทรอนิกส์ สัญญาณ และการสื่อสารข้อมูล', 'เสริมความเข้าใจด้านฮาร์ดแวร์และเซนเซอร์สำหรับต่อยอดงานด้าน Embedded Systems และ IoT'] },
             'cert-13': { badge: 'เกียรติบัตร #9 • IT KMUTT Competition', title: 'การแข่งขัน CodeVenture: High School Coding Challenge (คณะ IT KMUTT)', images: ['S__24166404.jpg', 'S__24420364.jpg'], desc: 'เข้าร่วมการแข่งขันเขียนโปรแกรมระดับมัธยมศึกษาตอนปลายรายการ CodeVenture: High School Coding Challenge จัดโดยคณะเทคโนโลยีสารสนเทศ มจธ.', highlights: ['ฝึกทักษะการวิเคราะห์โจทย์ การออกแบบอัลกอริทึม และการเขียนโค้ดภายใต้เวลาที่กำหนด', 'สะสมประสบการณ์การแข่งขันทักษะการเขียนโปรแกรมร่วมกับนักเรียนจากหลากหลายโรงเรียน'] },
             'cert-15': { badge: 'เกียรติบัตร #6 • IT KMUTT Workshop', title: 'Workshop UX/UI 101 Vibe with AI: ถอดรหัส UX/UI ปรับ Vibe ให้โดนใจ สปีดงานไวด้วย AI', images: ['S__24166405.jpg', 'S__24412175.jpg'], desc: 'เข้าร่วมเวิร์กช็อปเชิงปฏิบัติการของคณะเทคโนโลยีสารสนเทศ มจธ. เรียนรู้การออกแบบ UX/UI ยุคใหม่ควบคู่กับการใช้เครื่องมือ AI ช่วยเร่งกระบวนการออกแบบ', highlights: ['เข้าใจหลักการออกแบบ UX/UI และการจัด Mood & Tone ให้ตอบโจทย์ผู้ใช้งาน', 'ประยุกต์ใช้ AI เป็นผู้ช่วยสร้างไอเดียและต้นแบบงานออกแบบได้อย่างรวดเร็ว'] },
-            'cert-16': { badge: 'เกียรติบัตร #4 • FIET KMUTT Open House (Pre-U KMUTT 1 ดาว)', title: 'งาน Open House คณะ FIET KMUTT และกิจกรรม Workshop', images: ['S__24887299.jpg', 'S__24412166.jpg', 'S__24412182.jpg', 'S__24412169.jpg', 'S__24412171.jpg', 'S__24412167.jpg', 'S__24412183.jpg', 'S__24412172.jpg', 'S__24412184.jpg'], desc: 'เข้าร่วมงานเปิดบ้าน Open House และเวิร์กช็อปเชิงปฏิบัติการของคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง', highlights: ['เรียนรู้หลักสูตรและแนวทางการเรียนการสอนด้านเทคโนโลยีและสื่อมัลติมีเดียของคณะ FIET', 'สะสมดาวประทับในโครงการ Pre-U KMUTT ร่วมกับกิจกรรม FIET Series Workshop ครบชุด'] }
+            'cert-16': { badge: 'เกียรติบัตร #4 • FIETLAND KMUTT Open House', title: 'งาน Open House คณะ FIET KMUTT และกิจกรรม Workshop', images: ['S__24887299.jpg', 'S__24412166.jpg', 'S__24412182.jpg', 'S__24412169.jpg', 'S__24412171.jpg', 'S__24412167.jpg', 'S__24412183.jpg', 'S__24412172.jpg', 'S__24412184.jpg'], desc: 'เข้าร่วมงานเปิดบ้าน Open House และเวิร์กช็อปเชิงปฏิบัติการของคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง', highlights: ['เรียนรู้หลักสูตรและแนวทางการเรียนการสอนด้านเทคโนโลยีและสื่อมัลติมีเดียของคณะ FIET', 'สะสมดาวประทับในโครงการ Pre-U KMUTT ร่วมกับกิจกรรม FIET Series Workshop ครบชุด'] }
         };
+
+        const profileImgBox = document.getElementById('profileImgBox');
+        const profilePhoto = document.getElementById('profilePhoto');
+        const profilePlaceholder = document.getElementById('profilePlaceholder');
+        profilePhoto?.addEventListener('error', () => {
+            profilePhoto.style.display = 'none';
+            profileImgBox?.classList.remove('has-photo');
+            if (profilePlaceholder) profilePlaceholder.style.display = 'inline';
+        });
 
         const modal = document.getElementById('projectModal');
         const closeBtn = document.getElementById('modalCloseBtn');
@@ -1272,7 +1305,7 @@
             modalDots.innerHTML = '';
             if (!multi) return;
 
-            modalPhotoCounter.textContent = `รูปที่ ${currentModalIndex + 1} / ${imgs.length}`;
+            modalPhotoCounter.textContent = `หน้า ${currentModalIndex + 1} / ${imgs.length}`;
             imgs.forEach((_, i) => modalDots.appendChild(makeNavBtn(
                 `modal-dot${i === currentModalIndex ? ' active' : ''}`,
                 `เลือกรูปที่ ${i + 1}`,
