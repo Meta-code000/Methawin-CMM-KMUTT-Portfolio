@@ -798,24 +798,35 @@
             .nav-logo-pill { width: 28px; height: 28px; }
             .nav-links { gap: 0.72rem; }
             .nav-links a { font-size: 0.82rem; }
-            section, footer[id] { padding: 4rem 5%; scroll-margin-top: 108px; }
-            section::before, footer[id]::before { left: 5%; right: 5%; }
+            section, footer[id] { padding: 3.5rem 4.5%; scroll-margin-top: 108px; }
+            section::before, footer[id]::before { left: 4.5%; right: 4.5%; }
             [data-detail-key] { scroll-margin-top: 120px; }
-            .hero { padding-top: 7.5rem; min-height: auto; padding-bottom: 4rem; }
+            .section-title { margin-bottom: 2rem; }
+            .hero { padding-top: 7.5rem; min-height: auto; padding-bottom: 3.75rem; }
             .keep-line { white-space: normal; }
             .about-intro, .about-cards-grid, .activities-grid, .projects-grid, .certs-grid {
                 grid-template-columns: 1fr;
-                gap: 1.35rem;
+                gap: 1.15rem;
             }
-            .profile-img { max-width: 210px; margin: 0 auto; }
-            .about-panel, .sop-card, .about-subcard { padding: 1.25rem; }
-            .sop-body p { text-indent: 1.25rem; font-size: 0.97rem; line-height: 1.85; }
+            .activity-img { height: 195px; }
+            .project-img { height: 190px; }
+            .cert-img { height: 170px; }
+            .activity-info, .project-info, .cert-info { padding: 1.1rem; }
+            .card-slider-btn { width: 28px; height: 28px; font-size: 0.92rem; }
+            .profile-img { max-width: 200px; margin: 0 auto; }
+            .about-panel, .sop-card, .about-subcard { padding: 1.15rem; }
+            .sop-body p { text-indent: 1rem; font-size: 0.95rem; line-height: 1.82; }
             .info-label { min-width: 100%; font-size: 0.84rem; }
             .gpax-row { flex-direction: column; align-items: flex-start; }
             .btn-transcript { width: 100%; text-align: center; }
-            .modal-box { padding: 1.25rem; border-radius: 16px; }
-            .modal-close { width: 34px; height: 34px; font-size: 1.3rem; }
-            .modal-nav-btn { width: 34px; height: 34px; font-size: 1.15rem; }
+            .modal-overlay { padding: 0.65rem; }
+            .modal-box { padding: 1.1rem; border-radius: 16px; max-height: 92vh; }
+            .modal-stage { min-height: 180px; }
+            .modal-banner { max-height: 300px; }
+            .modal-close { width: 32px; height: 32px; font-size: 1.25rem; }
+            .modal-nav-btn { width: 32px; height: 32px; font-size: 1.1rem; }
+            .modal-nav-btn.prev { left: 8px; }
+            .modal-nav-btn.next { right: 8px; }
         }
     </style>
 </head>
@@ -920,9 +931,9 @@
                 <span class="sop-tag">TCAS70 • Portfolio</span>
             </div>
             <div class="sop-body">
-                <p>ความสนใจด้านเทคโนโลยีของผมเริ่มต้นจากการตั้งคำถามว่า ซอฟต์แวร์และอุปกรณ์รอบตัวทำงานร่วมกันอย่างไรจึงสามารถตอบสนองต่อผู้ใช้งานได้แบบเรียลไทม์ ระหว่างการศึกษาในระดับมัธยมศึกษาตอนปลาย สายศิลป์-คอมพิวเตอร์ ผมจึงเริ่มลงมือเรียนรู้ทั้งการเขียนโปรแกรมพื้นฐานด้วยภาษา Python และ C ควบคู่กับการทดลองพัฒนาอุปกรณ์ IoT ด้วยบอร์ด ESP32 จนเกิดเป็นโครงงาน Smart Muscle Hustle ที่คว้ารางวัลรองชนะเลิศอันดับ 2 ซึ่งทำให้ผมเห็นภาพชัดเจนว่าการผสานฮาร์ดแวร์ ซอฟต์แวร์ และการออกแบบประสบการณ์ผู้ใช้เข้าด้วยกัน สามารถสร้างนวัตกรรมที่ใช้ประโยชน์ได้จริง</p>
-                <p>นอกจากด้านการพัฒนาโค้ดและระบบฝังตัว ผมยังให้ความสำคัญกับการสื่อสารและสื่อมัลติมีเดีย ทั้งการออกแบบ UX/UI ด้วย Figma การพัฒนาเกม 2D และ 3D รวมถึงการผลิตสื่อวิดีโอ เพราะเชื่อว่าเทคโนโลยีที่ดีต้องเข้าใจง่ายและเข้าถึงผู้คนได้จริง การเข้าร่วมเวิร์กช็อปและการแข่งขันด้านคอมพิวเตอร์และวิศวกรรมอย่างต่อเนื่องตลอดช่วง ม.ปลาย ยิ่งช่วยยืนยันความตั้งใจว่าผมต้องการต่อยอดความรู้ในระดับอุดมศึกษาอย่างจริงจัง</p>
-                <p>ผมมุ่งหวังที่จะนำพื้นฐานด้านการเขียนโปรแกรม การพัฒนา IoT และทักษะการออกแบบสื่อมัลติมีเดียที่มีอยู่ มาต่อยอดในรั้วมหาวิทยาลัย เพื่อพัฒนาซอฟต์แวร์และนวัตกรรมที่สร้างคุณค่าให้กับสังคมและอุตสาหกรรมดิจิทัลในอนาคตครับ</p>
+                <p>“การเล่นฟุตบอลเป็นเรื่องที่ง่าย แต่การที่จะเล่นให้มันดูง่ายนั้นยากที่สุด” คำกล่าวของโยฮัน ครัฟฟ์ อดีตนักฟุตบอลระดับตำนานชาวดัตช์ สะท้อนให้เห็นว่าความเรียบง่ายที่ดูเป็นธรรมชาติ ล้วนเกิดจากความซับซ้อนและการฝึกฝนเบื้องหลังที่ยากลำบาก แนวคิดนี้ไม่ได้อยู่แค่ในสนามฟุตบอล แต่ยังเห็นได้ชัดเจนในโลกของเทคโนโลยี ทุกครั้งที่เราค้นหาข้อมูลใน Google เราเพียงพิมพ์คำลงไปแล้วได้คำตอบในเสี้ยววินาที นั่นคือความง่ายในมุมผู้ใช้ แต่เบื้องหลังความง่ายนั้นคือการทำงานของอัลกอริทึมที่ต้องประมวลผลและจัดอันดับหน้าเว็บไซต์จำนวนมหาศาล นั่นทำให้ผมสนใจที่จะเข้าไปอยู่เบื้องหลังความง่ายเหล่านั้น และมองว่าคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์ประยุกต์-มัลติมีเดีย มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี คือพื้นที่ที่จะเชื่อมโยงความซับซ้อนทางเทคโนโลยี เข้ากับการออกแบบและสื่อสารให้กลายเป็นประสบการณ์ที่ใช้งานง่ายและเกิดประโยชน์ต่อผู้คนได้จริง</p>
+                <p>แนวคิดนี้ชัดเจนกับผมมากขึ้นเมื่อได้ลงมือทำจริง ทั้งด้านการออกแบบ UX/UI การเขียนโปรแกรม การพัฒนาเว็บไซต์ และโปรเจกต์ IoT อย่าง “เครื่องวัดพลังกล้ามเนื้ออัจฉริยะ” (Smart Muscle Hustle) ซึ่งสอนให้ผมมองระบบจากมุมของผู้ใช้งานเป็นหลัก โดยเฉพาะโปรเจกต์ IoT ชิ้นนี้ที่ทำให้ผมได้เผชิญทั้งปัญหาด้านฮาร์ดแวร์ ซอฟต์แวร์ และความกดดันระหว่างทาง เนื่องจากโครงสร้างการทำงานมีความซับซ้อน ทั้งระบบจ่ายไฟและการอ่านค่าสัญญาณกล้ามเนื้อให้แม่นยำ ช่วงแรกผมยอมรับว่าท้อและเหนื่อย แต่เมื่อฉุกคิดได้ว่าหากตัวเองเป็นผู้ใช้งานแล้วต้องเจอระบบที่แสดงผลผิดพลาดหรือไม่เสถียร คงเป็นประสบการณ์ที่แย่มาก ผมจึงตั้งสติ ค่อย ๆ ไล่หาข้อมูลและแก้ปัญหาทีละจุดอย่างเป็นระบบจนสำเร็จ หลังจากนั้นผมยังไม่หยุดพัฒนาตัวเอง โดยเข้าร่วมเวิร์กช็อปของคณะและสาขาอย่างต่อเนื่อง เช่น ด้านการออกแบบ UX/UI ด้วย Figma และการผลิตสื่อมัลติมีเดีย เพื่อนำความรู้มาต่อยอดสู่โปรเจกต์อื่น ๆ ทั้งการพัฒนาเกมและการออกแบบหน้าเว็บไซต์ให้ตอบโจทย์ผู้ใช้ได้ดียิ่งขึ้น</p>
+                <p>เหตุผลสำคัญที่ผมเลือกศึกษาต่อในสาขาวิชานี้ เพราะจุดเด่นด้านการเรียนการสอนแบบสหวิทยาการที่ผสานวิทยาการคอมพิวเตอร์เข้ากับการออกแบบสื่อมัลติมีเดียได้อย่างลงตัว รวมถึงรูปแบบการเรียนที่เน้นการลงมือทำโปรเจกต์จริง ซึ่งสอดคล้องกับแนวคิดและผลงานของผม จากการเข้าร่วมเวิร์กช็อปและงาน Open House ของสาขา ทำให้ผมได้พูดคุยแลกเปลี่ยนมุมมองกับคณาจารย์และรุ่นพี่ จนสัมผัสได้ถึงวัฒนธรรมการทำงานเป็นทีมและการกล้าทดลองสร้างสรรค์สิ่งใหม่ ๆ ประกอบกับห้องปฏิบัติการและอุปกรณ์ที่ทันสมัย ซึ่งพร้อมสนับสนุนให้ผมพัฒนาผลงานได้อย่างเต็มศักยภาพ เป้าหมายในอนาคตของผมคือการนำความรู้ด้านการออกแบบ UX/UI มาผสานกับการพัฒนาระบบ IoT เพื่อต่อยอดเป็นนวัตกรรมอุปกรณ์อัจริยะและสื่อเชิงปฏิสัมพันธ์ (Interactive Media) ที่แปลงข้อมูลและเทคโนโลยีอันซับซ้อนให้กลายเป็นประสบการณ์ที่เข้าใจง่าย เข้าถึงผู้คน และตอบโจทย์การใช้งานจริงในยุคดิจิทัลครับ</p>
             </div>
             <div class="sop-quote">
                 <strong>เป้าหมายหลัก:</strong> ผสานความรู้ด้านวิทยาการคอมพิวเตอร์ เทคโนโลยีสารสนเทศ และสื่อมัลติมีเดีย เพื่อสร้างสรรค์ผลงานที่ใช้งานได้จริงและตอบโจทย์ผู้ใช้งาน
@@ -937,7 +948,7 @@
             <button type="button" class="skill-tag" data-skill-target="act-3">Photography & Camera</button>
             <button type="button" class="skill-tag" data-skill-target="cert-2">Python & C</button>
             <button type="button" class="skill-tag" data-skill-target="game">Game Design</button>
-            <button type="button" class="skill-tag" data-skill-target="muscle">Interactive Hardware/IoT Prototyping</button>
+            <button type="button" class="skill-tag" data-skill-target="muscle">ESP32 / Arduino IoT</button>
             <button type="button" class="skill-tag" data-skill-target="multimedia">Video Production</button>
             <button type="button" class="skill-tag" data-skill-modal="lang-en">ภาษาอังกฤษระดับ B1</button>
         </div>
@@ -1005,10 +1016,10 @@
                 </div>
             </div>
             <div class="project-card" data-detail-key="multimedia">
-                <div class="project-img"><span class="card-placeholder-text">[รูปผลงานวิดีโอ]</span></div>
+                <div class="project-img"><img src="Screenshot 2026-12-12 174034.png" alt="Video Production - 1441 ต่อ ติด บาย"></div>
                 <div class="project-info">
-                    <h3>Multimedia</h3>
-                    <p>ผลงานการผลิตหนังสั้น การออกแบบสื่อมัลติมีเดีย</p>
+                    <h3>Video Production</h3>
+                    <p>คลิปสั้น “1441 ต่อ ติด บาย” ป้องกันภัยคอลเซนเตอร์ ผลิตภายใน 1 วัน ถ่ายทำใต้ตึกภาควิชาเคมี มจธ. ด้วย iPhone 15 และตัดต่อใน CapCut</p>
                     <span class="view-more">คลิกเพื่อดูรายละเอียด →</span>
                 </div>
             </div>
@@ -1029,7 +1040,7 @@
             <div class="cert-card" data-detail-key="cert-1"><div class="cert-img"><img src="S__24166406.jpg" alt="Smart Muscle Hustle รองชนะเลิศอันดับ 2"></div><div class="cert-info"><span class="cert-org">รางวัลรองชนะเลิศอันดับ 2 • CSKU Open House 2026</span><h3>1. การแข่งขันโปรเจกต์ IoT: Smart Muscle Hustle</h3><p>ได้รับรางวัลรองชนะเลิศอันดับ 2 จากการแข่งขันโครงงานนวัตกรรม IoT Smart Muscle Hustle</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-2"><div class="cert-img"><img src="S__24182799.jpg" alt="Python Arcade"></div><div class="cert-info"><span class="cert-org">หลักสูตรการเขียนโปรแกรม</span><h3>2. Python Arcade: Create, Code, Play</h3><p>เข้าร่วมหลักสูตรพัฒนาเกมและลอจิกการเขียนโปรแกรมด้วยภาษา Python</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-9"><div class="cert-img"><img src="S__24182795.jpg" alt="FIET Series Workshop Figma"></div><div class="cert-info"><span class="cert-org">FIET CMM • Pre-U KMUTT (1 ดาว)</span><h3>3. FIET Series Workshop: สัมผัสและออกแบบ UX/UI ด้วย Figma</h3><p>เข้าร่วมเวิร์กช็อปออกแบบ UX/UI ด้วย Figma และได้รับดาวประทับ Pre-U KMUTT 1 ดวง</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
-            <div class="cert-card" data-detail-key="cert-16"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 4]</span></div><div class="cert-info"><span class="cert-org">FIET KMUTT </span><h3>4. Open House FIET KMUTT & Workshop</h3><p>เข้าร่วมงาน Open House และ Workshop คณะ FIET </p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
+            <div class="cert-card" data-detail-key="cert-16"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 4]</span></div><div class="cert-info"><span class="cert-org">FIET KMUTT • Pre-U KMUTT (1 ดาว)</span><h3>4. Open House FIET KMUTT & Workshop</h3><p>เข้าร่วมงาน Open House และ Workshop คณะ FIET รับดาวประทับ Pre-U KMUTT 1 ดวง</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-10"><div class="cert-img"><img src="S__24190984.jpg" alt="On Air On Error"></div><div class="cert-info"><span class="cert-org">FIET ECT • Pre-U KMUTT (1 ดาว)</span><h3>5. FIET Series Workshop: On Air On Error</h3><p>สัมผัสเบื้องหลังงาน Production และได้รับดาวประทับ Pre-U KMUTT 1 ดวง</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-15"><div class="cert-img"><img src="S__24166405.jpg" alt="UX/UI 101 Vibe with AI"></div><div class="cert-info"><span class="cert-org">คณะเทคโนโลยีสารสนเทศ • KMUTT</span><h3>6. Workshop UX/UI 101 Vibe with AI</h3><p>ถอดรหัส UX/UI ปรับ Vibe ให้โดนใจ สปีดงานไวด้วย AI จัดโดยคณะ IT KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-3"><div class="cert-img"><img src="S__24182796.jpg" alt="KMITL การเขียนโค้ดพื้นฐาน"></div><div class="cert-info"><span class="cert-org">KMITL K-Engineering</span><h3>7. เวิร์กช็อปการเขียนโค้ดพื้นฐาน</h3><p>เข้าร่วมเวิร์กช็อป K-Engineering ด้านพื้นฐานการเขียนโปรแกรมของ สจล.</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
@@ -1039,8 +1050,8 @@
             <div class="cert-card" data-detail-key="cert-5"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 11]</span></div><div class="cert-info"><span class="cert-org">KMUTT • Thai MOOC (5 ชม.)</span><h3>11. Fundamentals of the C Programming Language</h3><p>ผ่านหลักสูตรออนไลน์เรียนรู้พื้นฐานการเขียนโปรแกรมภาษา C (5 Hours Learning)</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-6"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 12]</span></div><div class="cert-info"><span class="cert-org">KMUTT (15 ชม.)</span><h3>12. Python for Beginners</h3><p>ผ่านหลักสูตรออนไลน์การเขียนโปรแกรม Python สำหรับผู้เริ่มต้น (15 Hours Learning)</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
             <div class="cert-card" data-detail-key="cert-8"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 13]</span></div><div class="cert-info"><span class="cert-org">สถาบันแสงทองโทรทัศน์</span><h3>13. อบรมซ่อม-ประกอบ Computer และอุปกรณ์ Hardware</h3><p>ผ่านการอบรมเชิงปฏิบัติการซ่อมและประกอบคอมพิวเตอร์รวมถึงอุปกรณ์ฮาร์ดแวร์</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
-            <div class="cert-card" data-detail-key="cert-11"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 14]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมคอมพิวเตอร์ • KMUTT</span><h3>14. Workshop คณะวิศวกรรมคอมพิวเตอร์ มจธ.</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปเชิงปฏิบัติการของภาควิชาวิศวกรรมคอมพิวเตอร์ KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
-            <div class="cert-card" data-detail-key="cert-12"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 15]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมอิเล็กทรอนิกส์ฯ • KMUTT</span><h3>15. Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
+            <div class="cert-card" data-detail-key="cert-11"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 14]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมคอมพิวเตอร์ • KMUTT</span><h3>14. Workshop คณะวิศวกรรมคอมพิวเตอร์ มจธ.</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปเชิงปฏิบัติการของภาควิศวกรรมคอมพิวเตอร์ KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
+            <div class="cert-card" data-detail-key="cert-12"><div class="cert-img"><span class="card-placeholder-text">[รูปเกียรติบัตรที่ 15]</span></div><div class="cert-info"><span class="cert-org">วิศวกรรมอิเล็กทรอนิกส์ฯ • KMUTT</span><h3>15. Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม</h3><p>เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม KMUTT</p><span class="view-more">คลิกเพื่อดูรายละเอียด →</span></div></div>
         </div>
     </section>
 
@@ -1153,11 +1164,22 @@
                 highlights: ['การพัฒนาเกม 2D ด้วย Python: ใช้ไลบรารีมาตรฐาน (เช่น turtle และ random) ร่วมกับสไปรต์ (.gif)', 'การสร้างโลก 3D ใน Roblox Studio: ออกแบบฉาก ระบบฟิสิกส์ และเขียนสคริปต์ด้วยภาษา Lua', 'ทักษะที่ได้: การคิดเชิงอัลกอริทึม การจัดการสถานะของเกม และการดีบักโค้ดอย่างเป็นระบบ']
             },
             multimedia: {
-                badge: 'Multimedia & Content Production', title: 'Multimedia Production & Design', images: [],
-                descHead: 'ภาพรวมและแนวคิดผลงาน',
-                desc: 'ผลงานด้านการผลิตสื่อวิดีโอเพื่อการศึกษาและเทคโนโลยี การถ่ายทำหนังสั้น รวมถึงการออกแบบสื่อกราฟิกและอินเทอร์เฟซเพื่อสื่อสารข้อมูลให้น่าสนใจ',
-                highlightsHead: 'รายละเอียดทางเทคนิค / จุดเด่นของผลงาน',
-                highlights: ['กระบวนการผลิตวิดีโอครบวงจร: วางแผน ถ่ายทำ จัดแสงเสียง และตัดต่อลำดับภาพ', 'การออกแบบสื่อกราฟิกและ UI/UX: ใช้ Figma และ Canva ในการออกแบบโปสเตอร์และโครงร่างงาน', 'ผ่านการอบรมหลักสูตรด้าน Video Production and Design เพื่อยกระดับคุณภาพงาน']
+                badge: 'Video Production • คลิปสั้น “1441 ต่อ ติด บาย”',
+                title: 'Video Production: คลิปสั้น “1441 ต่อ ติด บาย”',
+                images: [
+                    'Screenshot 2026-12-12 174034.png',
+                    'S__25149443.jpg',
+                    'S__25149444.jpg',
+                    'S__25149445.jpg'
+                ],
+                descHead: 'ภาพรวมผลงานและกระบวนการผลิต (ภายใน 1 วัน)',
+                desc: 'ผลงานคลิปสั้น “1441 ต่อ ติด บาย” ที่ผมและเพื่อนจัดทำภายใต้โจทย์การป้องกันภัยจากคอลเซนเตอร์ โดยได้รับมอบหมายจากคุณครูวิชาคอมพิวเตอร์ มีเวลาจำกัดในการทำเพียง 1 วัน และได้แรงบันดาลใจจาก Workshop FIET Series ECT: On Air On Error ถ่ายทำที่มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี บริเวณใต้ตึกภาควิชาเคมี โดยแบ่งการทำงานเป็น Pre-Production, Production และ Post-Production',
+                highlightsHead: 'รายละเอียดแต่ละขั้นตอนการผลิต',
+                highlights: [
+                    'Pre-Production: ร่วมกับทีมคิดไอเดีย แนวทางเรื่อง และสถานที่ ฝึกทำ Storyboard ให้ทุกคนเห็นภาพตรงกัน โดยเล่าเป็นสถานการณ์จำลองแบ่ง 2 ส่วน คือ “สิ่งที่ควรทำ” และ “สิ่งที่ไม่ควรทำ” เพื่อเปรียบเทียบให้เห็นชัดเจน พร้อมเลือกถ่ายทำบริเวณใต้ตึกภาควิชาเคมี มจธ. ที่ร่มรื่นและบรรยากาศดี',
+                    'Production: รับหน้าที่เป็นผู้กำกับ ผู้กำกับภาพ และผู้ตัดต่อ ใช้อุปกรณ์เพียงโทรศัพท์เครื่องเดียว (iPhone 15) วางแผนจัดแสงหน้ากอง รวมถึงคิดและปรับเนื้อเรื่องหน้างานไปพร้อมกับการถ่ายทำเพื่อให้สอดคล้องกับสถานการณ์จริงและเวลาที่จำกัด',
+                    'Post-Production: นำฟุตเทจมาตัดต่อใน CapCut และเรียบเรียงลำดับภาพให้เห็นความเปรียบเทียบระหว่างสิ่งที่ควรทำกับสิ่งที่ไม่ควรทำชัดเจน จนเสร็จสมบูรณ์ภายใน 1 วัน ฝึกการแก้ปัญหาเฉพาะหน้า การบริหารเวลา และการคุมงานผลิตสื่อครบทุกขั้นตอน'
+                ]
             },
             'web-dev': {
                 badge: 'Web & UI/UX', title: 'Web Development and Design', images: ['Screenshot 2026-12-06 203229.png'],
@@ -1180,7 +1202,7 @@
             'cert-12': { badge: 'เกียรติบัตร #15 • KMUTT Electronic & Telecommunication', title: 'Workshop วิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มจธ. (KMUTT)', images: ['S__24182789.jpg', 'S__24420371.jpg', 'S__24420370.jpg', 'S__24412179.jpg'], desc: 'เข้าร่วมกิจกรรมเวิร์กช็อปของภาควิชาวิศวกรรมอิเล็กทรอนิกส์และโทรคมนาคม มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าธนบุรี', highlights: ['เรียนรู้พื้นฐานวงจรอิเล็กทรอนิกส์ สัญญาณ และการสื่อสารข้อมูล', 'เสริมความเข้าใจด้านฮาร์ดแวร์และเซนเซอร์สำหรับต่อยอดงานด้าน Embedded Systems และ IoT'] },
             'cert-13': { badge: 'เกียรติบัตร #9 • IT KMUTT Competition', title: 'การแข่งขัน CodeVenture: High School Coding Challenge (คณะ IT KMUTT)', images: ['S__24166404.jpg', 'S__24420364.jpg'], desc: 'เข้าร่วมการแข่งขันเขียนโปรแกรมระดับมัธยมศึกษาตอนปลายรายการ CodeVenture: High School Coding Challenge จัดโดยคณะเทคโนโลยีสารสนเทศ มจธ.', highlights: ['ฝึกทักษะการวิเคราะห์โจทย์ การออกแบบอัลกอริทึม และการเขียนโค้ดภายใต้เวลาที่กำหนด', 'สะสมประสบการณ์การแข่งขันทักษะการเขียนโปรแกรมร่วมกับนักเรียนจากหลากหลายโรงเรียน'] },
             'cert-15': { badge: 'เกียรติบัตร #6 • IT KMUTT Workshop', title: 'Workshop UX/UI 101 Vibe with AI: ถอดรหัส UX/UI ปรับ Vibe ให้โดนใจ สปีดงานไวด้วย AI', images: ['S__24166405.jpg', 'S__24412175.jpg'], desc: 'เข้าร่วมเวิร์กช็อปเชิงปฏิบัติการของคณะเทคโนโลยีสารสนเทศ มจธ. เรียนรู้การออกแบบ UX/UI ยุคใหม่ควบคู่กับการใช้เครื่องมือ AI ช่วยเร่งกระบวนการออกแบบ', highlights: ['เข้าใจหลักการออกแบบ UX/UI และการจัด Mood & Tone ให้ตอบโจทย์ผู้ใช้งาน', 'ประยุกต์ใช้ AI เป็นผู้ช่วยสร้างไอเดียและต้นแบบงานออกแบบได้อย่างรวดเร็ว'] },
-            'cert-16': { badge: 'เกียรติบัตร #4 • FIETLAND KMUTT Open House', title: 'งาน Open House คณะ FIET KMUTT และกิจกรรม Workshop', images: ['S__24887299.jpg', 'S__24412166.jpg', 'S__24412182.jpg', 'S__24412169.jpg', 'S__24412171.jpg', 'S__24412167.jpg', 'S__24412183.jpg', 'S__24412172.jpg', 'S__24412184.jpg'], desc: 'เข้าร่วมงานเปิดบ้าน Open House และเวิร์กช็อปเชิงปฏิบัติการของคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง', highlights: ['เรียนรู้หลักสูตรและแนวทางการเรียนการสอนด้านเทคโนโลยีและสื่อมัลติมีเดียของคณะ FIET', 'สะสมดาวประทับในโครงการ Pre-U KMUTT ร่วมกับกิจกรรม FIET Series Workshop ครบชุด'] }
+            'cert-16': { badge: 'เกียรติบัตร #4 • FIET KMUTT Open House (Pre-U KMUTT 1 ดาว)', title: 'งาน Open House คณะ FIET KMUTT และกิจกรรม Workshop', images: ['S__24887299.jpg', 'S__24412166.jpg', 'S__24412182.jpg', 'S__24412169.jpg', 'S__24412171.jpg', 'S__24412167.jpg', 'S__24412183.jpg', 'S__24412172.jpg', 'S__24412184.jpg'], desc: 'เข้าร่วมงานเปิดบ้าน Open House และเวิร์กช็อปเชิงปฏิบัติการของคณะครุศาสตร์อุตสาหกรรมและเทคโนโลยี มจธ. พร้อมรับดาวประทับสะสมสำหรับโครงการ Pre-U KMUTT จำนวน 1 ดวง', highlights: ['เรียนรู้หลักสูตรและแนวทางการเรียนการสอนด้านเทคโนโลยีและสื่อมัลติมีเดียของคณะ FIET', 'สะสมดาวประทับในโครงการ Pre-U KMUTT ร่วมกับกิจกรรม FIET Series Workshop ครบชุด'] }
         };
 
         const profileImgBox = document.getElementById('profileImgBox');
