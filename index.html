@@ -60,10 +60,13 @@
             gap: 1.1rem;
             min-width: 0;
         }
-        .logo {
+       .logo {
             font-size: 1.75rem;
             font-weight: 700;
-            color: var(--secondary);
+            background: linear-gradient(to right, var(--accent-blue), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
             text-decoration: none;
             white-space: nowrap;
         }
@@ -823,7 +826,7 @@
 
     <nav>
         <div class="nav-brand-group">
-            <a href="#" class="logo">My Portfolio</a>
+            <a href="#" class="logo">MY PORTFOLIO</a>
             <div class="nav-logos">
                 <div class="nav-logo-pill" title="Sarasas Witaed Suksa School"><img src="ดาวน์โหลด-removebg-preview.png" alt="Sarasas Witaed Suksa"></div>
                 <div class="nav-logo-pill" title="KMUTT"><img src="KMUTT_CI_Semi_Logo-normal-full-1061x1200.png" alt="KMUTT"></div>
