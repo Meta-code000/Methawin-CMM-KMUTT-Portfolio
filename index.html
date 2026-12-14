@@ -369,6 +369,35 @@
             text-indent: 1.8rem;
             overflow-wrap: break-word;
         }
+        #sop .sop-box,
+        .sop-box,
+        [id*="sop"] p {
+            max-width: 100%;
+            box-sizing: border-box;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            white-space: normal;
+        }
+
+        @media (max-width: 600px) {
+            #sop,
+            [id*="sop"] {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+
+            #sop .sop-box,
+            .sop-box {
+                padding: 1.15rem 1rem;
+            }
+
+            #sop p,
+            .sop-box p,
+            [id*="sop"] p {
+                font-size: 0.94rem;
+                line-height: 1.75;
+            }
+        }
         .sop-body p:last-child { margin-bottom: 0; }
 
         .skills-container { display: flex; flex-wrap: wrap; gap: 0.9rem; justify-content: center; }
